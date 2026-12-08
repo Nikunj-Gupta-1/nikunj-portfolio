@@ -9,7 +9,16 @@ import {
   buildAgentSystemPrompt
 } from "../src/data/portfolioData.js";
 import { generateLocalAgentResponse } from "../src/utils/localAgentFallback.js";
-import { stripReasoningTags, resolveNvidiaModel } from "../src/server/chatCore.js";
+import {
+  OPENROUTER_ENDPOINT,
+  DEFAULT_OPENROUTER_MODEL,
+  DEFAULT_OPENROUTER_FALLBACK_MODELS,
+  stripReasoningTags,
+  resolveOpenRouterModels,
+  buildChatMessages,
+  classifyOpenRouterError,
+  processChatRequest
+} from "../src/server/chatCore.js";
 import { handler as netlifyChatHandler } from "../netlify/functions/chat.mjs";
 import { onRequestPost as cloudflareChatHandler } from "../functions/api/chat.js";
 import { renderMarkdown } from "../src/utils/markdown.js";
@@ -121,18 +130,32 @@ test("Project repository links point to Nikunj-Gupta-1 GitHub repos and omit pri
 });
 
 test("Netlify Serverless Function (/api/chat) handles POST requests and returns structured reply", async () => {
-  const response = await netlifyChatHandler({
-    httpMethod: "POST",
-    body: JSON.stringify({
-      message: "How does local-agent manage context windows?",
-      history: []
-    })
-  });
+  const hadKey = Object.prototype.hasOwnProperty.call(process.env, "OPENROUTER_API_KEY");
+  const prevKey = process.env.OPENROUTER_API_KEY;
+  delete process.env.OPENROUTER_API_KEY;
 
-  assert.equal(response.statusCode, 200);
-  const body = JSON.parse(response.body);
-  assert.ok(body.reply);
-  assert.match(body.reply, /ScratchpadManager|80%/);
+  try {
+    const response = await netlifyChatHandler({
+      httpMethod: "POST",
+      body: JSON.stringify({
+        message: "How does local-agent manage context windows?",
+        history: []
+      })
+    });
+
+    assert.equal(response.statusCode, 200);
+    const body = JSON.parse(response.body);
+    assert.ok(body.reply);
+    assert.equal(body.provider, "local-knowledge-engine");
+    assert.equal(body.fallbackReason, "missing_api_key");
+    assert.match(body.reply, /ScratchpadManager|80%/);
+  } finally {
+    if (hadKey) {
+      process.env.OPENROUTER_API_KEY = prevKey;
+    } else {
+      delete process.env.OPENROUTER_API_KEY;
+    }
+  }
 });
 
 test("Cloudflare Pages Function (functions/api/chat.js) handles POST requests identically", async () => {
@@ -166,22 +189,297 @@ test("Markdown renderer supports fenced code blocks and strips <think> tags", ()
   assert.match(html, /<pre class="arch-pre"><code>print\('hello'\)<\/code><\/pre>/);
 });
 
-test("NVIDIA NIM model resolver replaces retired HTTP 410 EOL models with Nemotron 3 Ultra", () => {
-  assert.equal(
-    resolveNvidiaModel("meta/llama-3.3-70b-instruct"),
-    "nvidia/nemotron-3-ultra-550b-a55b"
+test("resolveOpenRouterModels resolves defaults, custom fallbacks, deduplication, and free-only mode", () => {
+  assert.deepEqual(resolveOpenRouterModels({}), [
+    DEFAULT_OPENROUTER_MODEL,
+    ...DEFAULT_OPENROUTER_FALLBACK_MODELS
+  ]);
+
+  assert.deepEqual(
+    resolveOpenRouterModels({
+      OPENROUTER_MODEL: "google/gemma-4-31b-it:free",
+      OPENROUTER_FALLBACK_MODELS:
+        "google/gemma-4-31b-it:free, mistralai/mistral-small-3.2-24b-instruct , meta-llama/llama-3.1-8b-instruct"
+    }),
+    [
+      "google/gemma-4-31b-it:free",
+      "mistralai/mistral-small-3.2-24b-instruct",
+      "meta-llama/llama-3.1-8b-instruct"
+    ]
   );
-  assert.equal(
-    resolveNvidiaModel("meta/llama-3.1-70b-instruct"),
-    "nvidia/nemotron-3-ultra-550b-a55b"
-  );
-  assert.equal(
-    resolveNvidiaModel(""),
-    "nvidia/nemotron-3-ultra-550b-a55b"
-  );
-  assert.equal(
-    resolveNvidiaModel("nvidia/nemotron-3-ultra-550b-a55b"),
-    "nvidia/nemotron-3-ultra-550b-a55b"
+
+  assert.deepEqual(
+    resolveOpenRouterModels({
+      OPENROUTER_MODEL: "openrouter/free",
+      OPENROUTER_FALLBACK_MODELS: "none"
+    }),
+    ["openrouter/free"]
   );
 });
 
+test("buildChatMessages keeps system first, clamps history to 6, and drops trailing duplicate user turn", () => {
+  const longHistory = [
+    { role: "user", content: "q1" },
+    { role: "assistant", content: "a1" },
+    { role: "user", content: "q2" },
+    { role: "assistant", content: "a2" },
+    { role: "user", content: "q3" },
+    { role: "assistant", content: "a3" },
+    { role: "user", content: "current question" }
+  ];
+
+  const messages = buildChatMessages("current question", longHistory);
+  assert.equal(messages[0].role, "system");
+  assert.equal(messages[messages.length - 1].role, "user");
+  assert.equal(messages[messages.length - 1].content, "current question");
+  assert.equal(messages[messages.length - 2].role, "assistant");
+  assert.equal(messages[messages.length - 2].content, "a3");
+  // System + 5 remaining prior turns (sliced -6, then duplicate dropped) + 1 current user = 7
+  assert.equal(messages.length, 7);
+
+  // Distinct trailing user turn is preserved if different
+  const distinct = buildChatMessages("follow-up", [
+    { role: "user", content: "earlier" },
+    { role: "assistant", content: "reply" }
+  ]);
+  assert.equal(distinct.length, 4);
+  assert.equal(distinct[1].content, "earlier");
+  assert.equal(distinct[2].content, "reply");
+  assert.equal(distinct[3].content, "follow-up");
+});
+
+test("processChatRequest falls back locally with missing_api_key without calling fetch", async () => {
+  let fetchCalls = 0;
+  const fakeFetch = async () => {
+    fetchCalls += 1;
+    throw new Error("Should not be called");
+  };
+
+  for (const env of [{}, { OPENROUTER_API_KEY: "your_openrouter_api_key_here" }]) {
+    const res = await processChatRequest({
+      message: "Tell me about TrustGate",
+      history: [],
+      env,
+      fetchImpl: fakeFetch
+    });
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.payload.provider, "local-knowledge-engine");
+    assert.equal(res.payload.fallbackReason, "missing_api_key");
+  }
+  assert.equal(fetchCalls, 0);
+});
+
+test("processChatRequest sends OpenRouter headers/payload without reasoning param and strips <think> tags", async () => {
+  const calls = [];
+  const fakeFetch = async (url, init) => {
+    calls.push({ url, init, body: JSON.parse(init.body) });
+    return {
+      ok: true,
+      status: 200,
+      async json() {
+        return {
+          model: "google/gemma-4-31b-it:free",
+          choices: [
+            {
+              message: {
+                content: "<think>scratchpad</think>Nikunj built TrustGate using Apple MLX QLoRA."
+              }
+            }
+          ]
+        };
+      }
+    };
+  };
+
+  const res = await processChatRequest({
+    message: "Tell me about TrustGate",
+    history: [],
+    env: {
+      OPENROUTER_API_KEY: "sk-or-v1-test-key",
+      OPENROUTER_SITE_URL: "https://example.test",
+      OPENROUTER_APP_TITLE: "portfolio-test"
+    },
+    fetchImpl: fakeFetch
+  });
+
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, OPENROUTER_ENDPOINT);
+  assert.equal(calls[0].init.headers.Authorization, "Bearer sk-or-v1-test-key");
+  assert.equal(calls[0].init.headers["HTTP-Referer"], "https://example.test");
+  assert.equal(calls[0].init.headers["X-Title"], "portfolio-test");
+  assert.equal(calls[0].body.model, "openrouter/free");
+  assert.equal(calls[0].body.max_tokens, 1024);
+  assert.equal("reasoning" in calls[0].body, false);
+
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.payload.provider, "openrouter (google/gemma-4-31b-it:free)");
+  assert.equal(res.payload.reply, "Nikunj built TrustGate using Apple MLX QLoRA.");
+});
+
+test("processChatRequest fails over to fallback model on 404 data-policy, 429, empty content, and TimeoutError", async () => {
+  const failureScenarios = [
+    async () => ({
+      ok: false,
+      status: 404,
+      async text() {
+        return "No endpoints found matching your data policy";
+      }
+    }),
+    async () => ({
+      ok: false,
+      status: 429,
+      async text() {
+        return "Rate limit exceeded";
+      }
+    }),
+    async () => ({
+      ok: true,
+      status: 200,
+      async json() {
+        return { model: "openrouter/free", choices: [{ message: { content: "   " } }] };
+      }
+    }),
+    async () => {
+      const err = new Error("The operation timed out");
+      err.name = "TimeoutError";
+      throw err;
+    }
+  ];
+
+  for (const primaryFail of failureScenarios) {
+    const seenModels = [];
+    let attempt = 0;
+    const fakeFetch = async (_url, init) => {
+      const body = JSON.parse(init.body);
+      seenModels.push({ model: body.model, maxTokens: body.max_tokens });
+      attempt += 1;
+      if (attempt === 1) {
+        return primaryFail();
+      }
+      return {
+        ok: true,
+        status: 200,
+        async json() {
+          return {
+            model: "mistralai/mistral-small-3.2-24b-instruct",
+            choices: [{ message: { content: "Fallback reply OK." } }]
+          };
+        }
+      };
+    };
+
+    const res = await processChatRequest({
+      message: "Summarize Nikunj's projects",
+      history: [],
+      env: { OPENROUTER_API_KEY: "sk-or-v1-test-key" },
+      fetchImpl: fakeFetch
+    });
+
+    assert.equal(seenModels.length, 2);
+    assert.equal(seenModels[0].model, "openrouter/free");
+    assert.equal(seenModels[0].maxTokens, 1024);
+    assert.equal(seenModels[1].model, "mistralai/mistral-small-3.2-24b-instruct");
+    assert.equal(seenModels[1].maxTokens, 800);
+    assert.equal(res.payload.provider, "openrouter (mistralai/mistral-small-3.2-24b-instruct)");
+    assert.equal(res.payload.reply, "Fallback reply OK.");
+  }
+});
+
+test("processChatRequest fast-fails on 401 auth_error and 402 insufficient_credits without retrying fallback", async () => {
+  for (const [status, expectedReason] of [
+    [401, "auth_error"],
+    [402, "insufficient_credits"]
+  ]) {
+    let fetchCalls = 0;
+    const fakeFetch = async () => {
+      fetchCalls += 1;
+      return {
+        ok: false,
+        status,
+        async text() {
+          return `HTTP ${status} failure`;
+        }
+      };
+    };
+
+    const res = await processChatRequest({
+      message: "Tell me about miniSOC",
+      history: [],
+      env: { OPENROUTER_API_KEY: "sk-or-v1-test-key" },
+      fetchImpl: fakeFetch
+    });
+
+    assert.equal(fetchCalls, 1);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.payload.provider, "local-knowledge-engine");
+    assert.equal(res.payload.fallbackReason, expectedReason);
+    assert.match(res.payload.reply, /Wazuh 4\.14/);
+  }
+});
+
+test("processChatRequest routes Tier 0 slash commands and privacy queries locally with 0 OpenRouter calls", async () => {
+  let fetchCalls = 0;
+  const fakeFetch = async () => {
+    fetchCalls += 1;
+    throw new Error("Should not call OpenRouter for Tier 0");
+  };
+
+  const slashRes = await processChatRequest({
+    message: "/archive",
+    history: [],
+    env: { OPENROUTER_API_KEY: "sk-or-v1-test-key" },
+    fetchImpl: fakeFetch
+  });
+  assert.equal(slashRes.payload.provider, "nikunj-agent-cli");
+  assert.match(slashRes.payload.reply, /Digital Scotland Yard/);
+
+  const phoneRes = await processChatRequest({
+    message: "Can you give me Nikunj's phone number?",
+    history: [],
+    env: { OPENROUTER_API_KEY: "sk-or-v1-test-key" },
+    fetchImpl: fakeFetch
+  });
+  assert.equal(phoneRes.payload.provider, "nikunj-agent-cli");
+  assert.match(phoneRes.payload.reply, /omitted from this public web terminal/);
+  assert.equal(fetchCalls, 0);
+});
+
+test("classifyOpenRouterError handles DOMException TimeoutError with numeric code 23 and other errors", () => {
+  assert.equal(
+    classifyOpenRouterError({
+      name: "TimeoutError",
+      code: 23,
+      message: "The operation was aborted due to timeout"
+    }),
+    "timeout"
+  );
+  assert.equal(classifyOpenRouterError({ code: "empty_response" }), "empty_response");
+  assert.equal(classifyOpenRouterError({ status: 401 }), "auth_error");
+  assert.equal(
+    classifyOpenRouterError({ status: 404, message: "No endpoints matching your data policy" }),
+    "data_policy_blocked"
+  );
+});
+
+test("processChatRequest reports fallbackReason 'timeout' when all attempts throw DOMException TimeoutError (code 23)", async () => {
+  let fetchCalls = 0;
+  const fakeFetch = async () => {
+    fetchCalls += 1;
+    throw Object.assign(new Error("The operation was aborted due to timeout"), {
+      name: "TimeoutError",
+      code: 23
+    });
+  };
+
+  const res = await processChatRequest({
+    message: "Tell me about TrustGate",
+    history: [],
+    env: { OPENROUTER_API_KEY: "sk-or-v1-test-key" },
+    fetchImpl: fakeFetch
+  });
+
+  assert.equal(fetchCalls, 2);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.payload.provider, "local-knowledge-engine");
+  assert.equal(res.payload.fallbackReason, "timeout");
+});

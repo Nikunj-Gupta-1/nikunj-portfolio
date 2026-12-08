@@ -3,23 +3,49 @@ import { generateLocalAgentResponse } from "../utils/localAgentFallback.js";
 
 const SYSTEM_PROMPT = buildAgentSystemPrompt();
 
-const DEFAULT_NVIDIA_MODEL = "nvidia/nemotron-3-ultra-550b-a55b";
-const RETIRED_NVIDIA_MODELS = new Set([
-  "meta/llama-3.3-70b-instruct",
-  "meta/llama-3.1-70b-instruct",
-  "meta/llama3-70b-instruct"
+export const OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
+export const DEFAULT_OPENROUTER_MODEL = "openrouter/free";
+export const DEFAULT_OPENROUTER_FALLBACK_MODELS = [
+  "mistralai/mistral-small-3.2-24b-instruct"
+];
+const DEFAULT_SITE_URL = "https://nikunj-gupta.netlify.app";
+const DEFAULT_APP_TITLE = "nikunj-agent portfolio assistant";
+
+const PLACEHOLDER_KEYS = new Set([
+  "your_openrouter_api_key_here",
+  "your_api_key_here",
+  "sk-or-v1-your-key-here"
 ]);
 
 /**
- * Normalizes NVIDIA NIM model IDs, automatically replacing retired EOL models
- * (which return HTTP 410 Gone on NVIDIA NIM) with the active Nemotron 3 Ultra model.
+ * Resolves the ordered, deduplicated list of OpenRouter models to attempt.
+ * Set OPENROUTER_FALLBACK_MODELS="none" to force primary-only (e.g. strictly free).
  */
-export function resolveNvidiaModel(configuredModel) {
-  const m = String(configuredModel || "").trim();
-  if (!m || RETIRED_NVIDIA_MODELS.has(m.toLowerCase())) {
-    return DEFAULT_NVIDIA_MODEL;
+export function resolveOpenRouterModels(env = {}) {
+  const primary = String(env.OPENROUTER_MODEL || "").trim() || DEFAULT_OPENROUTER_MODEL;
+  const rawFallbacks = env.OPENROUTER_FALLBACK_MODELS;
+
+  let fallbacks;
+  if (rawFallbacks === undefined) {
+    fallbacks = DEFAULT_OPENROUTER_FALLBACK_MODELS;
+  } else {
+    const trimmed = String(rawFallbacks).trim();
+    if (!trimmed || trimmed.toLowerCase() === "none") {
+      fallbacks = [];
+    } else {
+      fallbacks = trimmed
+        .split(",")
+        .map((m) => m.trim())
+        .filter(Boolean);
+    }
   }
-  return m;
+
+  return [...new Set([primary, ...fallbacks])];
+}
+
+export function isFreeOpenRouterModel(model) {
+  const m = String(model || "").trim().toLowerCase();
+  return m === "openrouter/free" || m.endsWith(":free");
 }
 
 /**
@@ -32,109 +58,76 @@ export function stripReasoningTags(text) {
     .trim();
 }
 
-async function callGeminiModel(apiKey, model, message, history = []) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+/**
+ * Builds sanitized OpenAI-compatible messages from prior history and the current query,
+ * dropping any trailing duplicate user turn if the caller already included it in history.
+ */
+export function buildChatMessages(message, history = []) {
+  const cleanUserText = String(message || "").trim().slice(0, 1000);
+  const sanitizedHistory = [];
 
-  const contents = [];
-  for (const turn of history.slice(-6)) {
+  for (const turn of Array.isArray(history) ? history.slice(-6) : []) {
     if (!turn || !turn.content) continue;
-    contents.push({
-      role: turn.role === "assistant" ? "model" : "user",
-      parts: [{ text: String(turn.content).slice(0, 1500) }]
+    const text = String(turn.content).trim().slice(0, 1500);
+    if (!text) continue;
+    sanitizedHistory.push({
+      role: turn.role === "assistant" ? "assistant" : "user",
+      content: text
     });
   }
-  contents.push({
-    role: "user",
-    parts: [{ text: String(message).slice(0, 1000) }]
-  });
 
-  const response = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    signal: AbortSignal.timeout(12000),
-    body: JSON.stringify({
-      system_instruction: {
-        parts: [{ text: SYSTEM_PROMPT }]
-      },
-      contents,
-      generationConfig: {
-        temperature: 0.25,
-        maxOutputTokens: 1024
-      }
-    })
-  });
-
-  if (!response.ok) {
-    const errText = await response.text();
-    throw new Error(`Gemini (${model}) HTTP ${response.status}: ${errText.slice(0, 200)}`);
+  const lastTurn = sanitizedHistory[sanitizedHistory.length - 1];
+  if (lastTurn && lastTurn.role === "user" && lastTurn.content === cleanUserText) {
+    sanitizedHistory.pop();
   }
 
-  const data = await response.json();
-  const parts = data?.candidates?.[0]?.content?.parts || [];
-  // Filter out Gemini 2.5 internal thought parts (`part.thought === true`)
-  const rawText = parts
-    .filter((p) => !p.thought)
-    .map((p) => p.text || "")
-    .join("");
-  const cleaned = stripReasoningTags(rawText);
-  if (!cleaned) {
-    throw new Error(`Empty response from Gemini (${model})`);
-  }
-  return { reply: cleaned, provider: `google-gemini (${model})` };
-}
-
-async function callGeminiWithFallback(apiKey, preferredModel, message, history = []) {
-  const modelsToTry = preferredModel
-    ? [preferredModel, "gemini-2.5-flash", "gemini-flash-latest"]
-    : ["gemini-2.5-flash", "gemini-flash-latest"];
-  const uniqueModels = [...new Set(modelsToTry)];
-
-  let lastError;
-  for (const model of uniqueModels) {
-    try {
-      return await callGeminiModel(apiKey, model, message, history);
-    } catch (err) {
-      lastError = err;
-      // Fast-fail on invalid API key (401/403) without retrying other models
-      if (/HTTP (401|403)\b/.test(err.message)) {
-        break;
-      }
-    }
-  }
-  throw lastError || new Error("All Gemini models failed");
+  return [
+    { role: "system", content: SYSTEM_PROMPT },
+    ...sanitizedHistory,
+    { role: "user", content: cleanUserText }
+  ];
 }
 
 /**
- * Calls OpenAI-compatible endpoints (NVIDIA NIM vLLM V2 runner / Groq).
- * - Never sends `reasoning_budget` or `thinking_token_budget` (rejected by NVIDIA NIM vLLM V2 with HTTP 400).
- * - Uses 4096 max_tokens on NVIDIA NIM so reasoning models (Nemotron 3 Ultra) do not truncate inside `reasoning_content`.
- * - Enforces a strict timeout and fast-fails on HTTP 4xx/410 client errors.
+ * Maps an OpenRouter fetch or HTTP error to a concise, non-secret fallbackReason code.
  */
-async function callOpenAICompatible({
-  endpoint,
+export function classifyOpenRouterError(err) {
+  if (!err) return "upstream_error";
+  if (err.name === "TimeoutError" || err.name === "AbortError") return "timeout";
+  if (typeof err.code === "string" && err.code) return err.code;
+  const status = err.status;
+  const detail = String(err.message || "").toLowerCase();
+  if (status === 401 || status === 403) return "auth_error";
+  if (status === 402) return "insufficient_credits";
+  if (status === 429) return "rate_limited";
+  if (status === 404 && (detail.includes("data policy") || detail.includes("privacy"))) {
+    return "data_policy_blocked";
+  }
+  if (status === 404 || status === 410) return "model_unavailable";
+  if (status === 400) return "bad_request";
+  return "upstream_error";
+}
+
+async function callOpenRouterModel({
   apiKey,
   model,
-  providerName,
-  maxTokens = 2048,
-  message,
-  history = []
+  messages,
+  siteUrl,
+  appTitle,
+  timeoutMs = 12000,
+  fetchImpl = fetch
 }) {
-  const messages = [
-    { role: "system", content: SYSTEM_PROMPT },
-    ...history.slice(-6).map((t) => ({
-      role: t.role === "assistant" ? "assistant" : "user",
-      content: String(t.content || "").slice(0, 1500)
-    })),
-    { role: "user", content: String(message).slice(0, 1000) }
-  ];
+  const maxTokens = isFreeOpenRouterModel(model) ? 1024 : 800;
 
-  const response = await fetch(endpoint, {
+  const response = await fetchImpl(OPENROUTER_ENDPOINT, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`
+      Authorization: `Bearer ${apiKey}`,
+      "HTTP-Referer": siteUrl,
+      "X-Title": appTitle
     },
-    signal: AbortSignal.timeout(15000),
+    signal: AbortSignal.timeout(timeoutMs),
     body: JSON.stringify({
       model,
       messages,
@@ -146,17 +139,26 @@ async function callOpenAICompatible({
 
   if (!response.ok) {
     const errText = await response.text();
-    throw new Error(`${providerName} (${model}) HTTP ${response.status}: ${errText.slice(0, 200)}`);
+    const err = new Error(`OpenRouter (${model}) HTTP ${response.status}: ${errText.slice(0, 220)}`);
+    err.status = response.status;
+    throw err;
   }
 
   const data = await response.json();
   const msgObj = data?.choices?.[0]?.message || {};
-  const rawText = msgObj.content || "";
+  const rawText = typeof msgObj.content === "string" ? msgObj.content : "";
   const cleaned = stripReasoningTags(rawText);
   if (!cleaned) {
-    throw new Error(`Empty content from ${providerName} (${model})`);
+    const err = new Error(`Empty content from OpenRouter (${model})`);
+    err.code = "empty_response";
+    throw err;
   }
-  return { reply: cleaned, provider: `${providerName} (${model})` };
+
+  const resolvedModel = String(data?.model || model).trim();
+  return {
+    reply: cleaned,
+    provider: `openrouter (${resolvedModel})`
+  };
 }
 
 /**
@@ -164,20 +166,19 @@ async function callOpenAICompatible({
  * Used by Netlify Functions (`netlify/functions/chat.mjs`),
  * Cloudflare Pages Functions (`functions/api/chat.js`), and the local dev server.
  */
-export async function processChatRequest({ message, history = [], env = {} }) {
+export async function processChatRequest({
+  message,
+  history = [],
+  env = {},
+  fetchImpl = fetch
+}) {
   const cleanMessage = String(message || "").trim();
   if (!cleanMessage) {
-    return {
-      statusCode: 400,
-      payload: { error: "Message is required." }
-    };
+    return { statusCode: 400, payload: { error: "Message is required." } };
   }
 
-  // Tier 0: Fast path for explicit slash commands or privacy guardrails (0ms latency)
-  if (
-    cleanMessage.startsWith("/") ||
-    /phone|whatsapp|student\s*id/i.test(cleanMessage)
-  ) {
+  // Tier 0: Instant CLI slash commands & privacy guardrails (0ms, $0)
+  if (cleanMessage.startsWith("/") || /phone|whatsapp|student\s*id/i.test(cleanMessage)) {
     return {
       statusCode: 200,
       payload: {
@@ -187,61 +188,48 @@ export async function processChatRequest({ message, history = [], env = {} }) {
     };
   }
 
-  // Tier 1: Primary Cloud LLM — Google Gemini Free Tier
-  const geminiKey = env.GEMINI_API_KEY || env.GOOGLE_API_KEY;
-  if (geminiKey && geminiKey !== "your_gemini_api_key_here" && geminiKey !== "your_api_key_here") {
-    try {
-      const res = await callGeminiWithFallback(geminiKey, env.GEMINI_MODEL, cleanMessage, history);
-      return { statusCode: 200, payload: res };
-    } catch (err) {
-      console.warn("[nikunj-agent] Gemini error, checking secondary providers:", err.message);
+  // Tier 1: OpenRouter (primary + optional fallback models)
+  const apiKey = String(env.OPENROUTER_API_KEY || "").trim();
+  let fallbackReason = "missing_api_key";
+
+  if (apiKey && !PLACEHOLDER_KEYS.has(apiKey.toLowerCase())) {
+    const modelsToTry = resolveOpenRouterModels(env);
+    const messages = buildChatMessages(cleanMessage, history);
+    const siteUrl = String(env.OPENROUTER_SITE_URL || "").trim() || DEFAULT_SITE_URL;
+    const appTitle = String(env.OPENROUTER_APP_TITLE || "").trim() || DEFAULT_APP_TITLE;
+    const timeoutMs = Number(env.OPENROUTER_TIMEOUT_MS) || 12000;
+
+    for (const model of modelsToTry) {
+      try {
+        const res = await callOpenRouterModel({
+          apiKey,
+          model,
+          messages,
+          siteUrl,
+          appTitle,
+          timeoutMs,
+          fetchImpl
+        });
+        return { statusCode: 200, payload: res };
+      } catch (err) {
+        fallbackReason = classifyOpenRouterError(err);
+        console.warn(`[nikunj-agent] ${err.message} [${fallbackReason}]`);
+        if (fallbackReason === "auth_error" || fallbackReason === "insufficient_credits") {
+          break;
+        }
+      }
     }
+  } else {
+    console.warn("[nikunj-agent] OPENROUTER_API_KEY not configured; using local fallback.");
   }
 
-  // Tier 2A: Secondary Cloud LLM — NVIDIA NIM Free Tier (vLLM V2 compatible)
-  if (env.NVIDIA_API_KEY && env.NVIDIA_API_KEY !== "your_nvidia_api_key_here") {
-    const activeNvidiaModel = resolveNvidiaModel(env.NVIDIA_MODEL);
-    try {
-      const res = await callOpenAICompatible({
-        endpoint: "https://integrate.api.nvidia.com/v1/chat/completions",
-        apiKey: env.NVIDIA_API_KEY,
-        model: activeNvidiaModel,
-        providerName: "nvidia-nim",
-        maxTokens: 4096,
-        message: cleanMessage,
-        history
-      });
-      return { statusCode: 200, payload: res };
-    } catch (err) {
-      console.warn("[nikunj-agent] NVIDIA NIM error, checking next fallback:", err.message);
-    }
-  }
-
-  // Tier 2B: Secondary Cloud LLM — Groq Free Tier
-  if (env.GROQ_API_KEY && env.GROQ_API_KEY !== "your_groq_api_key_here") {
-    try {
-      const res = await callOpenAICompatible({
-        endpoint: "https://api.groq.com/openai/v1/chat/completions",
-        apiKey: env.GROQ_API_KEY,
-        model: env.GROQ_MODEL || "llama-3.3-70b-versatile",
-        providerName: "groq",
-        maxTokens: 1024,
-        message: cleanMessage,
-        history
-      });
-      return { statusCode: 200, payload: res };
-    } catch (err) {
-      console.warn("[nikunj-agent] Groq error, falling back to local RAG:", err.message);
-    }
-  }
-
-  // Tier 3: Deterministic Local Knowledge-Base RAG Fallback
-  const fallbackReply = generateLocalAgentResponse(cleanMessage);
+  // Tier 2: Deterministic Local Knowledge-Base Fallback
   return {
     statusCode: 200,
     payload: {
-      reply: fallbackReply,
-      provider: "local-knowledge-engine"
+      reply: generateLocalAgentResponse(cleanMessage),
+      provider: "local-knowledge-engine",
+      fallbackReason
     }
   };
 }

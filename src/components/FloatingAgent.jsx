@@ -149,6 +149,10 @@ export default function FloatingAgent({
     };
 
     const nextHistory = [...messages, userMsg];
+    const priorHistory = messages
+      .filter((m) => m.id !== "boot-msg")
+      .slice(-6)
+      .map((m) => ({ role: m.role, content: m.content }));
     setMessages(nextHistory);
     setInput("");
     setIsLoading(true);
@@ -161,13 +165,10 @@ export default function FloatingAgent({
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        signal: AbortSignal.timeout(16000),
+        signal: AbortSignal.timeout(30000),
         body: JSON.stringify({
           message: query,
-          history: nextHistory
-            .filter((m) => m.id !== "boot-msg")
-            .slice(-6)
-            .map((m) => ({ role: m.role, content: m.content }))
+          history: priorHistory
         })
       });
 
@@ -176,10 +177,16 @@ export default function FloatingAgent({
         if (data?.reply) {
           replyText = data.reply;
           providerLabel = data.provider || "serverless-agent";
+          if (data.fallbackReason) {
+            console.warn(`[nikunj-agent] Server used local fallback (${data.fallbackReason}).`);
+          }
         }
+      } else {
+        console.warn(`[nikunj-agent] /api/chat returned HTTP ${response.status}; using local fallback.`);
       }
-    } catch {
+    } catch (err) {
       // Static preview / offline fallback handled deterministically below
+      console.warn(`[nikunj-agent] /api/chat unavailable (${err?.name || "error"}); using local fallback.`);
     }
 
     if (!replyText) {
@@ -262,7 +269,10 @@ export default function FloatingAgent({
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="hidden md:inline-block rounded border border-emerald-400/35 bg-emerald-400/10 px-2 py-0.5 text-[10px] text-emerald-300">
+                  <span
+                    title={engineBadge}
+                    className="hidden md:inline-block max-w-[260px] truncate rounded border border-emerald-400/35 bg-emerald-400/10 px-2 py-0.5 text-[10px] text-emerald-300"
+                  >
                     {engineBadge}
                   </span>
                   <button
