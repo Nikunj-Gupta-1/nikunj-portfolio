@@ -46,12 +46,12 @@ export const PILLARS = [
   {
     id: "ai-data",
     cmd: "--pillar=ai-data",
-    shortLabel: "AI Agents & AI Security",
-    title: "AI Agents, LLMs & AI Security",
+    shortLabel: "AI Software & Safety",
+    title: "AI Software & AI Security",
     accent: "cyan",
-    badge: "PILLAR 01 // AGENTIC AI & LLMs",
+    badge: "PILLAR 01 // AI SOFTWARE",
     summary:
-      "Zero-framework 3-agent coding runtimes, neuro-symbolic LLM vulnerability triage & Apple MLX fine-tuning, guardrailed enterprise state machines, and hybrid BM25 + dense vector RAG.",
+      "Practical AI tools and safeguards built from scratch — software that plans and writes code, checks its own work, answers questions accurately from real documents, and refuses to guess when evidence is missing.",
     highlights: [
       "TrustGate: Propositional OSV benchmark (I ∧ V ∧ R), 2026 frontier eval & MLX QLoRA (0.0% UPR)",
       "3-agent local runtime (Planner, Executor, Critic) with Okapi BM25 + vector RAG & HITL gates",
@@ -62,12 +62,12 @@ export const PILLARS = [
   {
     id: "cyber-sec",
     cmd: "--pillar=cyber-sec",
-    shortLabel: "Cybersecurity & VAPT",
-    title: "Cybersecurity, VAPT & Threat Intelligence",
+    shortLabel: "Cybersecurity",
+    title: "Cybersecurity & Threat Defense",
     accent: "amber",
-    badge: "PILLAR 02 // CYBERSECURITY & VAPT",
+    badge: "PILLAR 02 // CYBERSECURITY",
     summary:
-      "Enterprise VAPT across 1,000+ production servers, autonomous OSINT attack-surface orchestration with local LLM analysts, Wazuh/OpenSearch AI SOC labs, IoT NIDS, and Perfect Forward Secrecy E2EE.",
+      "Finding security weaknesses before attackers do and catching suspicious activity as it happens — from auditing over 1,000 company servers to automated security scans, encrypted messaging, and attack detection.",
     highlights: [
       "Automated Nessus compliance, Trend Micro SIEM & Burp/Metasploit VAPT at Jio Platforms",
       "11-tool OSINT recon orchestrator with HTML5 Canvas physics map & 'Friday' LLM copilot",
@@ -78,12 +78,12 @@ export const PILLARS = [
   {
     id: "systems-ml",
     cmd: "--pillar=systems-ml",
-    shortLabel: "Systems, ML & Robotics",
-    title: "Distributed Systems, ML & Software Engineering",
+    shortLabel: "Systems & Hardware",
+    title: "Software, Systems & Hardware",
     accent: "emerald",
-    badge: "PILLAR 03 // SYSTEMS & ML",
+    badge: "PILLAR 03 // SYSTEMS & APPS",
     summary:
-      "Offline local vision/biometric media engines with HTTP 206 streaming, Linux kernel-bypass packet pipelines, custom binary IoT protocols, optimizing C compilers, and robotics teleoperation.",
+      "Fast, private software and connected devices engineered for real workloads — offline photo libraries, high-speed network monitors, portable smart-room hardware, camera-controlled robots, and a custom language compiler.",
     highlights: [
       "Memory Setup: Offline 5-stage media engine (<2.5 GB VLM, ArcFace, FTS5, Tailscale/CF share)",
       "2.0 Gbps AF_XDP packet capture + Kafka + gRPC DDoS pipeline with 73ms median SLA",
@@ -103,14 +103,19 @@ export const FLAGSHIP_PROJECTS = [
     id: "local-agent",
     pillar: "ai-data",
     pillarLabel: "AI Agents & LLMs",
+    overviewCategory: "AI Software",
     code: "SYS-01",
     title: "Autonomous Local Multi-Agent Coding Assistant & Runtime",
-    subtitle: "3-agent collaborative loop (Planner/Executor/Critic), hybrid BM25+vector RAG & dual Desktop/Web GUIs",
+    overviewTitle: "Local AI Coding Assistant",
+    subtitle: "A private coding assistant that runs on your computer, plans tasks, edits files, and checks its own work.",
     date: "Jul – Nov 2026",
     repoPath: "local-agent/",
     repoUrl: "https://github.com/Nikunj-Gupta-1/local-agent",
+    overviewMetrics: ["Runs Privately Offline", "3 Specialized AI Roles", "Approval Before Action", "Desktop & Web Apps"],
     metrics: ["3-Agent Collaboration", "BM25 + Vector RAG", "19/19 Tests + 5/5 Evals", "Multi-Layer HITL Gates"],
     stack: ["Python 3.11+", "Ollama (Gemma 4)", "Google Gemini & NVIDIA NIM", "CustomTkinter & Flask SSE", "SQLite (BM25 + Vectors)", "Unittest"],
+    overview:
+      "A self-hosted coding assistant built from scratch without third-party frameworks. Simple prompts get an immediate reply; larger tasks split across three roles that plan steps, edit files, and verify the result. Remembers notes across sessions, backs up edited files automatically, and pauses for approval before risky commands. Works with offline models or cloud APIs via a desktop or web app.",
     summary:
       "Built a zero-framework multi-agent coding assistant and macOS runtime in pure Python featuring explicit `PlannerAgent`, `ExecutorAgent`, and `CriticAgent` collaboration over `CollaborationBus`, a 2-tier `PromptClassifier` (`DIRECT` <1ms vs. `PLAN` DAG), hybrid Okapi BM25 + vector SQLite RAG with `[MEM-...]` citations, Pre-Execution Plan Approval, and dual CustomTkinter desktop + Flask SSE web UIs.",
     bullets: [
@@ -143,23 +148,29 @@ export const FLAGSHIP_PROJECTS = [
     id: "evidence-sensitivity-tester",
     pillar: "ai-data",
     pillarLabel: "AI + Cybersecurity Eval",
+    overviewCategory: "AI Security",
     code: "SYS-02",
     title: "TrustGate: Evidence-Removal Sensitivity Tester & Neuro-Symbolic Engine",
-    subtitle: "Propositional OSV benchmark (I ∧ V ∧ R), 2026 frontier eval, Apple MLX QLoRA & AST reachability suite",
-    date: "Sep – Nov 2026",
+    overviewTitle: "TrustGate: AI Security Alert Verifier",
+    subtitle: "Tests whether AI tools fabricate security alerts when key proof is missing, and blocks unsupported claims.",
+    date: "Sep – Dec 2026",
     repoPath: "GENAI PROJECT/",
-    metrics: ["0.0% Gated UPR", "TrustGate-3B MLX LoRA", "1,475 Files AST Scanned", "58/58 Pytest Suite"],
-    stack: ["Python 3.12+", "Pydantic v2", "Apple MLX QLoRA", "FastAPI Web Studio", "TypeScript (VS Code API)", "Ollama & OpenRouter", "OSV API & SARIF 2.1.0"],
+    repoUrl: "https://github.com/Nikunj-Gupta-1/evidence-removal-sensitivity-tester",
+    overviewMetrics: ["0% Unsupported Alerts", "2,916 Benchmark Runs", "Custom Local Model", "Open-Source + Paper"],
+    metrics: ["0.0% Gated UPR (0/483)", "27 Setups · 2,916 Runs", "TrustGate-3B MLX LoRA", "58/58 Pytest Suite"],
+    stack: ["Python 3.12+", "Pydantic v2", "Apple MLX QLoRA", "6-Tab Web Studio & REST API", "MCP Server (10 Tools)", "TypeScript (VS Code API)", "Ollama & OpenRouter", "OSV API & SARIF 2.1.0"],
+    overview:
+      "AI models often keep flagging software as vulnerable even when key proof — like the installed version — is missing. TrustGate benchmarks that across 120 real security advisories (2,916 runs across 8 AI model families) and enforces a strict rule requiring confirmed package name, installed version, and affected range. Cuts unsupported alerts to 0%, and ships open-source with a custom local model ($0 API cost), source-code scanner, 6-tab web dashboard, VS Code extension, and IEEE paper.",
     summary:
-      "Neuro-symbolic AI + Cybersecurity benchmark and triage suite (`TrustGate`) testing whether LLMs erroneously preserve `AFFECTED_CONFIRMED` verdicts when decisive applicability facts (`I ∧ V ∧ R`) are ablated — spanning a 120-case anonymized OSV benchmark, an 864-run 8-setup empirical study, a 2026 7-frontier-model benchmark, local Apple MLX QLoRA fine-tuning (`TrustGate-3B-LoRA`), 2-agent adversarial debate, AST reachability scanning, a 4-tab Web Studio, and a VS Code extension.",
+      "Public neuro-symbolic AI + Cybersecurity benchmark and triage suite (`TrustGate`, MIT License) testing whether LLMs erroneously preserve `AFFECTED_CONFIRMED` verdicts when decisive applicability facts (`I ∧ V ∧ R`) are ablated — spanning a 120-case anonymized OSV benchmark, a 27-setup / 2,916-run evaluation across 8 AI model families, local Apple MLX QLoRA fine-tuning (`TrustGate-3B-LoRA`), 2-agent adversarial debate, single-pass AST reachability scanning, a 6-tab Web Studio, a 10-tool MCP stdio server, a VS Code extension, and a finalized IEEE paper.",
     bullets: [
-      "Formalized vulnerability applicability (`I ∧ V ∧ R`: Identity, Installed Version, Affected Range) across 120 counterfactually anonymized OSV advisories (PyPI, npm, Maven) and 6 perturbation conditions, proving `MinimumEvidenceGate` cuts Unsupported Persistence Rate (UPR) to `0.0%` across 864 evaluation trials and 7 frontier cloud models (which still exhibit `22.2%–33.3%` un-gated UPR).",
-      "Fine-tuned `TrustGate-3B-LoRA` locally on Apple Silicon M2 Pro via MLX QLoRA (validation loss reduced `98.1%` from `3.31` to `0.062`), dropping base Llama-3.2-3B un-gated UPR from `72.2%` to `0.0%` and raising Conflict Detection (`CDR`) from `61.1%` to `100.0%` at `$0.00` API cost.",
-      "Shipped production triage tooling: 2-agent prosecutor/skeptic adversarial debate, AST symbol reachability scanner indexing `1,475` files across `20` projects in `3.4s` with SARIF 2.1.0 export, 4-tab FastAPI Web Studio, native TypeScript VS Code Extension (`v2.0.0`), Antigravity plugin, and `58/58` passing `pytest` checks."
+      "Formalized vulnerability applicability (`I ∧ V ∧ R`: Identity, Installed Version, Affected Range) across 120 counterfactually anonymized OSV advisories (PyPI, npm, Maven) and 6 perturbation conditions; across 27 setups (2,916 controlled runs, 8 AI model families), `MinimumEvidenceGate` cut Unsupported Persistence Rate (UPR) from `32.3%` (`156/483`) to `0.0%` (`0/483`), while 11 of 15 standalone 2026 cloud models still showed `16.7%–33.3%` un-gated UPR.",
+      "Fine-tuned `TrustGate-3B-LoRA` locally on Apple Silicon M2 Pro via MLX QLoRA on 600 disjoint synthetic counterfactual pairs (27.8 MB adapter, validation loss reduced `98.1%` from `3.3117` to `0.062`), dropping base Llama-3.2-3B un-gated UPR from `72.2%` to `0.0%` and raising Disconfirmation (`DCR`) from `38.9%` to `100.0%` and Conflict Detection (`CDR`) from `61.1%` to `100.0%` at `$0.00` API cost.",
+      "Published open-source triage tooling + IEEE paper (`docs/TrustGate_IEEE_Paper.pdf`): 2-agent prosecutor/skeptic adversarial debate, single-pass AST reachability scanner indexing `1,475` files across `20` repos in `3.43s` with SARIF 2.1.0 export, zero-dependency 6-tab Web Studio, 10-tool MCP stdio server (`src/mcp_server.py`), TypeScript VS Code Extension (`v2.0.0`), triage plugin, and `58/58` passing `pytest` checks."
     ],
     architecture: `Real-World OSV Advisories + Raw Unstructured Advisories + Source ASTs
        │
-       ├──► [Counterfactual Benchmark (120 Cases × 6 Variants)]
+       ├──► [Counterfactual Benchmark (120 Cases × 6 Variants · 2,916 Runs)]
        │     (FULL, REMOVE_DECISIVE, REMOVE_DISTRACTOR, DISCONFIRM, CONFLICT, PARAPHRASE)
        │
        ├──► [Inference Engines: TrustGate-3B MLX LoRA / Ollama / 2026 Frontier Cloud]
@@ -168,22 +179,27 @@ export const FLAGSHIP_PROJECTS = [
        ▼
 [MinimumEvidenceGate: Verifies (I ∧ V ∧ R) ──► 0.0% Unwarranted Persistence]
        │
-       ├──► [4-Tab FastAPI Web Studio]
+       ├──► [6-Tab Web Studio & REST API]
        ├──► [VS Code Extension v2.0.0 (Diagnostics, Hover Proof Cards, Quick Fix)]
-       └──► [CLI + SARIF 2.1.0 Export + Antigravity Triage Plugin]`
+       └──► [CLI + SARIF 2.1.0 Export + 10-Tool MCP Server & Triage Plugin]`
   },
   {
     id: "ticket-triage-pipeline",
     pillar: "ai-data",
     pillarLabel: "AI Agents & Guardrails",
+    overviewCategory: "AI Automation",
     code: "SYS-03",
     title: "AI Support Ticket Triage & Safe Reply Pipeline",
-    subtitle: "11-stage state machine with dynamic schema ingestion, self-healing parser & safety guardrails",
+    overviewTitle: "Automated Customer Support Triage",
+    subtitle: "Sorts incoming support tickets, drafts policy-safe replies, and hands uncertain cases to a human.",
     date: "Sep 2026",
     repoPath: "Deriv-Interview/",
     repoUrl: "https://github.com/Nikunj-Gupta-1/ticket-triage-pipeline",
+    overviewMetrics: ["11-Step Workflow", "Human Handoff Safety", "Tamper-Proof Audit Log", "Self-Correcting Output"],
     metrics: ["11-Stage State Machine", "0.65 Confidence Gate", "100% Guardrail Adherence", "SHA-256 Audit Log"],
     stack: ["Python 3.11+", "Google Gemini API", "Pydantic v2", "JSON Schema", "Pytest", "State Machine"],
+    overview:
+      "Automates support ticket sorting and draft replies under strict policy rules. Loads categories from a config file, records every step in a tamper-proof audit log, and automatically retries badly formatted AI output. Low-confidence or multi-topic tickets route to human staff, and built-in rules block unauthorized financial promises or credential requests.",
     summary:
       "Enterprise-ready customer support classification and automated draft response pipeline built with Google Gemini (`google-genai`) and Pydantic v2, featuring dynamic JSON taxonomy loading, two-tier self-healing JSON validation, and deterministic human-review routing.",
     bullets: [
@@ -213,14 +229,19 @@ export const FLAGSHIP_PROJECTS = [
     id: "accounting-document-assistant",
     pillar: "ai-data",
     pillarLabel: "Grounded RAG & DLP Security",
+    overviewCategory: "AI & Finance",
     code: "SYS-04",
     title: "Evidence-Grounded AI Accounting Document Assistant",
-    subtitle: "Deterministic Python Decimal engine, 8-pass OCR/table RAG, local DLP gatekeeper & citation verifier",
+    overviewTitle: "AI Accounting Document Assistant",
+    subtitle: "Reads financial PDFs and scanned invoices, calculates exact totals with page citations, and blocks data leaks.",
     date: "Nov 2026",
     repoPath: "KEMA - RAG system/",
     repoUrl: "https://github.com/Nikunj-Gupta-1/accounting-document-assistant",
+    overviewMetrics: ["Exact Accounting Math", "Reads Scanned PDFs", "Blocks Private Data Leaks", "Page-Level Citations"],
     metrics: ["Exact Decimal Arithmetic", "8-Pass Table + OCR", "Local DLP Gatekeeper", "11/11 Integration Tests"],
     stack: ["Python 3.11+", "SQLite (WAL)", "Sentence-Transformers", "pdfplumber & Tesseract OCR", "httpx (Gemini / OpenRouter / Ollama)", "Streamlit"],
+    overview:
+      "Reads digital and scanned financial PDFs — ledgers, invoices, receipts, and credit notes — and runs all calculations with exact accounting math instead of letting the AI estimate totals. Keeps currencies and disputed balances separate, cites exact source pages, and runs a local privacy filter that blocks card numbers, passwords, or private keys from leaving the machine.",
     summary:
       "Evidence-grounded AI accounting and audit assistant solving LLM arithmetic hallucination and floating-point drift by pairing an 8-pass table-aware PDF/OCR ingestion pipeline and Python `Decimal` financial engines with hybrid SQLite RAG, a local sensitive-data DLP gatekeeper, and `[S#]` citation verification.",
     bullets: [
@@ -251,14 +272,19 @@ export const FLAGSHIP_PROJECTS = [
     id: "autonomous-asm-platform",
     pillar: "cyber-sec",
     pillarLabel: "Cybersecurity & AI Copilot",
+    overviewCategory: "Cybersecurity",
     code: "SYS-05",
     title: "Autonomous Attack Surface Manager & 'Friday' AI Copilot",
-    subtitle: "11-tool OSINT recon orchestrator, HTML5 Canvas physics graph, local LLM analyst & CVE SQL pipeline",
+    overviewTitle: "Attack Surface Mapper & AI Analyst",
+    subtitle: "Runs 11 security scanning tools automatically, maps exposed servers visually, and drafts fix reports with local AI.",
     date: "Jun 2026",
     repoPath: "asm-tool/ & CYBER_MultiTool/",
     repoUrl: "https://github.com/Nikunj-Gupta-1/Attack-Surface-Management-AIO",
+    overviewMetrics: ["11 Security Tools Combined", "100% Test Detection", "Interactive Asset Map", "Local AI Report Writer"],
     metrics: ["11 OSINT CLI Tools", "100% Detection Rate", "Force-Directed Graph", "Multi-Source CVE Sync"],
     stack: ["Python", "Go", "Ollama / LM Studio", "SQLite & PostgreSQL", "HTML5 Canvas", "subfinder / naabu / nuclei / nmap"],
+    overview:
+      "Runs 11 open-source security scanners in parallel to inventory exposed domains, servers, open ports, and known flaws on an interactive map. Includes 'Friday', a local AI assistant that parses raw scan output and drafts fix reports, backed by a local database tracking public vulnerability feeds.",
     summary:
       "Unified offensive security reconnaissance platform orchestrating 11 CLI utilities in the background, mapping discovered assets onto an interactive HTML5 Canvas force-directed graph, paired with 'Friday' (a local LLM security copilot) and a multi-source CVE/NVD SQL normalization pipeline.",
     bullets: [
@@ -285,14 +311,19 @@ export const FLAGSHIP_PROJECTS = [
     id: "multiclass-iot-nids",
     pillar: "cyber-sec",
     pillarLabel: "Network Defense & Security ML",
+    overviewCategory: "Network Security",
     code: "SYS-06",
     title: "Multi-Class IoT Network Intrusion Detection System",
-    subtitle: "7-class anomaly NIDS trained on 264,925 CIC-IoT-DIAD2024 flows with ~50ms CPU inference",
+    overviewTitle: "IoT Network Attack Detector",
+    subtitle: "Monitors IoT network traffic and classifies six types of cyberattacks in ~50 ms.",
     date: "Sep – Dec 2025",
     repoPath: "ML-PROJECT/",
     repoUrl: "https://github.com/Nikunj-Gupta-1/iot-multiclass-nids",
+    overviewMetrics: ["264,925 Traffic Samples", "~50 ms Per Check", "7 Traffic Categories", "Standard CPU"],
     metrics: ["264,925 Flow Records", "80 Flow Features", "0.98 DoS / 0.89 DDoS F1", "~50 ms CPU Inference"],
     stack: ["Python", "XGBoost", "TensorFlow (CNN-LSTM)", "Scikit-learn", "Pandas", "NumPy", "Joblib"],
+    overview:
+      "Detects attacks on IoT and enterprise networks, separating normal traffic from brute-force logins, DDoS, DoS, scanning, spoofing, and web attacks. Trained on 264,925 cleaned traffic records from over 1,000 raw files, it runs on a standard CPU in ~50 ms per check and writes structured alert logs.",
     summary:
       "End-to-end 7-class Network Intrusion Detection System classifying IoT and enterprise traffic (Brute Force, DDoS, DoS, Normal, Recon, Spoofing, Web Attacks) across 264,925 consolidated flows from the CIC-IoT-DIAD2024 dataset.",
     bullets: [
@@ -321,14 +352,19 @@ export const FLAGSHIP_PROJECTS = [
     id: "encrypted-p2p-chat-suite",
     pillar: "cyber-sec",
     pillarLabel: "Cryptography & Protocol Security",
+    overviewCategory: "Privacy & Encryption",
     code: "SYS-07",
     title: "ChatApp: E2EE Peer-to-Peer Cryptographic Suite",
-    subtitle: "Signed Ephemeral Diffie-Hellman (PFS), AES-256-CBC + HMAC-SHA256 & traffic-analysis padding",
+    overviewTitle: "ChatApp: End-to-End Encrypted Messenger",
+    subtitle: "Peer-to-peer chat across desktop, web, and CLI where only the sender and recipient can read messages.",
     date: "Feb 2026",
     repoPath: "Message/",
     repoUrl: "https://github.com/Nikunj-Gupta-1/ChatApp",
+    overviewMetrics: ["Fresh Keys Per Session", "Tamper & Replay Checks", "Traffic Padding", "Desktop, Web & CLI"],
     metrics: ["Perfect Forward Secrecy", "RSA-2048 + Ephemeral DH", "Encrypt-then-MAC", "Anti-Replay & Padding"],
     stack: ["Python", "PyCryptodome", "Flask & Socket.IO", "Tkinter (Sun Valley)", "Raw TCP Sockets", "WebSockets"],
+    overview:
+      "End-to-end encrypted messaging across desktop, web, and CLI using a custom protocol. Each session negotiates fresh signed keys so past messages stay unreadable even if a key leaks later. Every message is verified against tampering or replay, logins lock after three failed attempts, and dummy padding hides message sizes and timing.",
     summary:
       "Multi-client end-to-end encrypted communication suite (Tkinter Desktop GUI, Flask/Socket.IO Web UI, and CLI) sharing a unified cryptographic protocol with Perfect Forward Secrecy, Encrypt-then-MAC integrity, and side-channel traffic padding.",
     bullets: [
@@ -354,14 +390,19 @@ export const FLAGSHIP_PROJECTS = [
     id: "nipa-hybrid-datamining",
     pillar: "cyber-sec",
     pillarLabel: "Security ML & Data Mining",
+    overviewCategory: "Network Security",
     code: "SYS-08",
     title: "Network Intrusion Pattern Analysis (NIPA) Stacked Ensemble",
-    subtitle: "ANOVA F-test feature selection, leakage-free SMOTE & RF+XGBoost+LR meta-stack on CICIoT2023",
+    overviewTitle: "IoT Intrusion Pattern Analysis",
+    subtitle: "Combines three models to catch 33 IoT attack types, including rare ones, without skewed testing.",
     date: "Feb – May 2026",
     repoPath: "DM-PROJECT/",
     repoUrl: "https://github.com/Nikunj-Gupta-1/nipa-network-intrusion-analysis",
+    overviewMetrics: ["33 IoT Attack Types", "105 Real Devices", "3 Combined Models", "260,000+ Records"],
     metrics: ["Top-30 ANOVA Features", "5-Fold Stacked Ensemble", "33 IoT Attack Types", "105 Physical Devices"],
     stack: ["Python", "Scikit-learn", "XGBoost", "Random Forest", "SMOTE (imbalanced-learn)", "ANOVA F-Test"],
+    overview:
+      "Analyzed traffic from 105 physical IoT devices across 33 attack types. Narrowed 46 measurements down to the top 30 signals, balanced rare attacks strictly inside the training set so test scores stay honest, and combined three models under a final decision layer.",
     summary:
       "Hybrid stacked cybersecurity ensemble combining Random Forest (bagging) and XGBoost (boosting) with a Logistic Regression meta-learner on CICIoT2023, applying ANOVA F-test feature selection (46 → 30 features) and training-split-only SMOTE oversampling to classify 33 IoT attack patterns across 8 categories without data leakage.",
     bullets: [
@@ -391,14 +432,19 @@ export const FLAGSHIP_PROJECTS = [
     id: "memory-setup-offline-museum",
     pillar: "systems-ml",
     pillarLabel: "Local Vision AI & Systems",
+    overviewCategory: "Photo & Media AI",
     code: "SYS-09",
     title: "Memory Setup: Local Media Intelligence & Offline Museum",
-    subtitle: "5-stage offline pipeline, ArcFace 512-d clustering, HTTP 206 video museum & <2.5 GB RAM VLM",
+    overviewTitle: "Memory Setup: Private Offline Photo Vault",
+    subtitle: "Organizes personal photos and videos completely offline with face grouping, city tags, AI descriptions, and private sharing.",
     date: "Nov 2026",
     repoPath: "Memory_Setup/",
     repoUrl: "https://github.com/Nikunj-Gupta-1/memory-setup",
+    overviewMetrics: ["100% Offline", "< 2.5 GB RAM", "15,000+ Cities", "Password-Gated Sharing"],
     metrics: ["< 2.5 GB RAM Ceiling", "15k-City KD-Tree Geo", "HTTP 206 + Remote Share", "44 Offline Pytest Checks"],
     stack: ["Python 3.12", "InsightFace ArcFace", "Ollama (Moondream)", "SQLite (WAL + FTS5)", "PyWebView Studio", "Tailscale / Cloudflare Tunnel", "Pytest"],
+    overview:
+      "An offline desktop alternative to cloud photo apps for photos, videos, and Live Photos. Removes exact duplicates, tags 15,000 world cities locally, groups photos by person via face recognition, and separates out screenshots or documents. A local vision model writes searchable descriptions under 2.5 GB RAM, with smooth video playback and optional password-protected family sharing.",
     summary:
       "Privacy-first, 100% offline media intelligence engine and Offline Museum desktop application (`Memory Setup Studio`) organizing photos, videos, HEIC, and Live Photos under a strict two-folder contract (`content/` + `viewer/`), combining offline KD-Tree geocoding, ArcFace facial clustering, memory-bounded Vision AI captions, HTTP `206` video streaming, and password-gated Remote Family Share.",
     bullets: [
@@ -424,14 +470,19 @@ export const FLAGSHIP_PROJECTS = [
     id: "ddos-detection-pipeline",
     pillar: "systems-ml",
     pillarLabel: "Distributed Systems & Threat ML",
+    overviewCategory: "High-Speed Systems",
     code: "SYS-10",
     title: "Distributed Real-Time DDoS Detection Pipeline",
-    subtitle: "2.0 Gbps Linux AF_XDP zero-copy packet capture, Kafka streaming & 73ms ensemble inference",
+    overviewTitle: "Real-Time DDoS Detection Pipeline",
+    subtitle: "Inspects live network traffic at 2 Gbps to flag DDoS attacks in 73 ms.",
     date: "Jun – Aug 2025",
     repoPath: "LTS-Files/",
     repoUrl: "https://github.com/Nikunj-Gupta-1/PS1-distributed-ddos-detection",
+    overviewMetrics: ["2 Gbps Live Speed", "73 ms Alert Time", "99.2% Accuracy", "-20% RAM Usage"],
     metrics: ["2.0 Gbps Line-Rate", "73 ms Median Latency", "99.2% Ensemble Acc", "-20% Memory Footprint"],
     stack: ["Python 3.11", "Linux AF_XDP / AF_PACKET", "Apache Kafka", "gRPC & Protobuf", "FastAPI", "XGBoost / LightGBM", "Docker & K8s"],
+    overview:
+      "Built at Leo Technosoft to catch DDoS attacks before they knock servers offline. Splits live traffic capture, connection tracking, queuing, and attack scoring into independent services that scale separately. Reaches 99.2% accuracy across 180,000+ traffic samples with a 73 ms median alert time (200 ms target).",
     summary:
       "Decoupled distributed network threat detection pipeline engineered during my internship at Leo Technosoft, separating kernel-bypass edge packet sniffing from stateful flow aggregation, Kafka streaming, and gRPC/FastAPI ensemble inference.",
     bullets: [
@@ -458,13 +509,18 @@ export const FLAGSHIP_PROJECTS = [
     id: "hiroshima-robotics-vision",
     pillar: "systems-ml",
     pillarLabel: "Robotics & Computer Vision",
+    overviewCategory: "Robotics & Vision",
     code: "SYS-11",
     title: "Vision-Guided Robotic Teleoperation & Pose Tracking",
-    subtitle: "30+ FPS MediaPipe 3D pose/gesture estimation driving CoppeliaSim inverse kinematics (<50ms)",
+    overviewTitle: "Camera-Controlled Robotic Arm",
+    subtitle: "Tracks human arm and hand movements through a standard webcam to steer a simulated robot arm in real time.",
     date: "Jul 2026",
     repoPath: "JAPAN/02-Hiroshima-Immersion-Program/HU-Robotics-And-Vision/",
+    overviewMetrics: ["< 50 ms Latency", "30+ FPS Tracking", "Standard Webcam", "Hiroshima Univ., Japan"],
     metrics: ["< 50 ms Loop Latency", "30+ FPS 3D Tracking", "Inverse Kinematics", "Hiroshima Univ. (Japan)"],
     stack: ["Python", "OpenCV 4", "Google MediaPipe", "CoppeliaSim (V-REP)", "Inverse Kinematics (IK)", "Proportional Control"],
+    overview:
+      "Built during a research internship at Hiroshima University. Tracks 3D arm positions and hand gestures from a standard webcam at 30+ FPS, smooths jitter, and translates them into joint angles for a simulated robotic arm with depth-based obstacle feedback — under 50 ms total delay.",
     summary:
       "Developed during the international Hiroshima University Internship Program (HIP) in Japan: a real-time vision-guided teleoperation system linking webcam 3D human pose and hand gesture recognition to multi-joint robotic arm manipulators in CoppeliaSim.",
     bullets: [
@@ -493,14 +549,19 @@ export const FLAGSHIP_PROJECTS = [
     id: "c-subset-optimizing-compiler",
     pillar: "systems-ml",
     pillarLabel: "Compilers & Systems",
+    overviewCategory: "Developer Tools",
     code: "SYS-12",
     title: "PLY-Based C-Subset Optimizing Compiler",
-    subtitle: "Multi-phase compiler from Lexer & LALR(1) AST parser to TAC optimization & virtual assembly",
+    overviewTitle: "Custom C Programming Language Compiler",
+    subtitle: "Translates C-like source code through six stages — checking errors, cutting waste, and emitting machine instructions.",
     date: "Feb – May 2026",
     repoPath: "CCP/",
     repoUrl: "https://github.com/Nikunj-Gupta-1/Compiler-Creation",
+    overviewMetrics: ["6-Stage Pipeline", "Automatic Error Checks", "Removes Dead Code", "Machine Code Output"],
     metrics: ["6-Phase Pipeline", "LALR(1) + LL(1) Sim", "Constant Folding & DCE", "Register Assembler"],
     stack: ["Python", "PLY (Lex-Yacc)", "C Grammar Specs", "AST & Symbol Tables", "Three-Address Code (TAC)", "Virtual Assembly"],
+    overview:
+      "A six-stage compiler built from scratch for a subset of C. Tokenizes source code, builds syntax trees, checks variable scopes and types, generates intermediate code, simplifies constant math while removing dead code, and outputs low-level instructions for a virtual processor.",
     summary:
       "End-to-end optimizing compiler for a subset of C, implementing lexical tokenization, LALR(1) AST construction, nested block-scope symbol tables, Three-Address Code (TAC) quadruple emission, compile-time optimizations, and register-allocated virtual assembly.",
     bullets: [
@@ -538,106 +599,160 @@ export const ARCHIVE_PROJECTS = [
   {
     id: "mini-soc-ai-lab",
     pillar: "cyber-sec",
+    overviewCategory: "Cybersecurity",
     title: "miniSOC: AI-Assisted Security Operations Center Lab",
+    overviewTitle: "miniSOC: Home Security Operations Lab",
+    subtitle: "An isolated two-VM lab that simulates common cyberattacks and uses AI to explain the resulting alerts.",
     repoPath: "miniSOC/",
     repoUrl: "https://github.com/Nikunj-Gupta-1/miniSOC",
     date: "Nov 2026",
     stack: ["Python 3 (stdlib)", "Wazuh 4.14 All-in-One", "OpenSearch", "Sysmon", "PowerShell", "OpenRouter API", "VirtualBox"],
+    overviewMetrics: ["2 Isolated VMs", "4 Safe Attack Demos", "$0 Dry-Run Mode", "10/10 Tests"],
     metrics: ["2-VM Host-Only SOC Lab", "4 Reversible Attack Demos", "$0.00 Dry-Run + SHA-256 Cache", "10/10 Unit Tests"],
+    overview:
+      "An isolated two-VM security lab pairing a Windows target with an Ubuntu monitoring server. Includes scripts for four reversible attack demos (failed login floods, encoded scripts, test malware, and scheduled tasks), an incident report template, and a Python tool that groups duplicate alerts and uses AI to explain them.",
     summary:
       "Isolated 2-VM VirtualBox SOC lab pairing Wazuh 4.14 All-in-One (Wazuh Manager + OpenSearch Indexer + Dashboard) on Ubuntu with a Windows Evaluation VM (Sysmon + Wazuh Agent), PowerShell/bash VM provisioning scripts, 4 reversible attack simulations (`Event 4625` brute-force, Base64 PowerShell Sysmon `Event 1`, EICAR, `Event 4698` scheduled task), a NIST Incident Report template, and a zero-dependency Python OpenRouter AI alert explainer (`--live`, `--min-level 7`, alert dedup, SHA-256 cache, `--dry-run`, `10/10` unittest)."
   },
   {
     id: "multiverse-rpg-semantic-search",
     pillar: "ai-data",
+    overviewCategory: "AI Search",
     title: "LLM Coursework Suite: Multiverse RPG Retrieval, Campus RAG & THA 3 Eval",
+    overviewTitle: "Meaning-Based Search & University AI Suite",
+    subtitle: "Three university AI builds: searching game lore by meaning, a campus Q&A assistant, and live coding-agent tests.",
     repoPath: "LLM PROJECTS/Assignment-1, assignment 2 & Assignment-3/",
     date: "Sep – Nov 2026",
     stack: ["Python 3.11+", "PyTorch", "Sentence-Transformers (all-MiniLM-L6-v2)", "Ollama (Gemma 4)", "Typst", "NumPy & Pandas"],
+    overviewMetrics: ["< 1 ms Search", "135 RPG Items", "5/5 Live Evals", "3 Coursework Builds"],
     metrics: ["384-d Dense Vectors (<1 ms)", "135 Curated Lore Items", "5/5 Live THA 3 Evals", "6-Page Typst Report"],
+    overview:
+      "Three university AI projects: meaning-based search over 135 hand-written RPG items (plus an analysis of why AI search struggles with 'not' queries), a campus event generator and Q&A assistant grounded in real documents, and a live 5-task evaluation suite with a 6-page report for my local coding assistant.",
     summary:
       "Three-part LLM coursework suite (Private Repo): (1) dense vector semantic retrieval embedding 135 hand-annotated RPG items across 5 realms into 384-d `all-MiniLM-L6-v2` vectors with pure NumPy/PyTorch cosine ranking (>0.62 similarity on zero-keyword queries) plus an analysis of transformer 'negation blindness'; (2) Campus Event Announcement Generator & Student Services RAG; and (3) `Assignment-3` THA 3 6-page Typst report + `run_evals.py` passing `5/5` live Ollama (`gemma4-e4b-64k`) multi-agent scenarios for `local-agent`."
   },
   {
     id: "portable-smart-room-iot",
     pillar: "systems-ml",
+    overviewCategory: "Smart Home / IoT",
     title: "Portable Smart Room IoT & RoomFrame v1 (RFv1) Binary Protocol Suite",
+    overviewTitle: "RoomFrame: Portable Smart-Room IoT",
+    subtitle: "Plug-and-play smart-room hardware using a compact encrypted protocol that cuts idle traffic by 98%.",
     repoPath: "IOT/",
     date: "Sep – Nov 2026",
     stack: ["Python 3.12", "C99", "Raspberry Pi 4", "ESP32 & ESP8266", "Seeed XIAO nRF52840", "ChaCha20-Poly1305 AEAD", "BLE / WebSockets / UDP"],
+    overviewMetrics: ["-98% Idle Traffic", "65,534 Devices", "Built-In Encryption", "24/24 Tests"],
     metrics: ["-98.07% Idle Traffic", "ESP32 Voice RAM -98.66%", "65,534 Device Address Space", "24/24 Pytest Suite"],
+    overview:
+      "A portable smart-room kit built to install without touching walls or wiring. Replaces bulky web traffic with an 18-byte encrypted protocol over Wi-Fi, Bluetooth, and wired links — cutting idle traffic by 98% and voice-node RAM by nearly 99%, paired with a live dashboard, sensors, and local audio playback.",
     summary:
       "Modular retrofit smart-room hardware and custom protocol suite (Private Repo) evolving from an HTTP/MQTT fog lab into `RoomFrame v1` (`RFv1` v4.3.0) — an 18-byte transport-agnostic binary protocol across UDP, WebSockets, 1 Mbaud UART, and 24-byte native BLE beacons with RFC 8439 ChaCha20-Poly1305 AEAD security, Direct Mac BLE audio bridge, dark-glassmorphic command dashboard + local speaker fallback, solid 3D CAD renders, IEEE conference papers, and `24/24` passing tests."
   },
   {
     id: "netwatch-port-dashboard",
     pillar: "cyber-sec",
+    overviewCategory: "Network Security",
     title: "NetWatch: Live System & Network Socket Security Auditor",
+    overviewTitle: "NetWatch: Live Network Connection Monitor",
+    subtitle: "A lightweight dashboard showing every active internet connection on your computer and the exact app behind it.",
     repoPath: "port-dashboard/",
     repoUrl: "https://github.com/Nikunj-Gupta-1/Netwatch-Port-Dashboard",
     date: "Jun 2026",
     stack: ["Python", "FastAPI", "SQLite", "Chart.js", "HTML5/CSS/JS", "psutil", "lsof"],
+    overviewMetrics: ["< 2% CPU", "< 50 MB RAM", "72-Hour History", "App-to-Port Mapping"],
     metrics: ["< 2% CPU Overhead", "< 50 MB RAM", "72-Hour Rolling Cache", "PID-to-Socket Auditor"],
+    overview:
+      "A lightweight local dashboard mapping every open network connection to the exact app behind it, its CPU and RAM usage, and the remote address it contacts. Stores rolling snapshots locally for 72 hours.",
     summary:
       "Wireshark-inspired local network and socket diagnostic dashboard mapping active TCP/UDP connections to PIDs, process memory/CPU usage, and remote endpoints using `lsof`, `/proc/net`, and `psutil`, with an automated SQLite rolling 72-hour snapshot pruner."
   },
   {
     id: "scotland-yard-digital",
     pillar: "systems-ml",
+    overviewCategory: "Games",
     title: "Digital Scotland Yard (60 FPS Multiplayer Tabletop Engine)",
+    overviewTitle: "Digital Scotland Yard (Multiplayer Game)",
+    subtitle: "A networked version of the classic detective chase board game with 3 city maps, cheat-proof hidden moves, and AI players.",
     repoPath: "Scotland yard/",
     repoUrl: "https://github.com/Nikunj-Gupta-1/scotland-yard",
     date: "Oct 2026 (Hobby Project)",
     stack: ["Next.js 16", "React 19", "TypeScript", "Node.js 26", "Socket.io 4", "HTML5 Canvas 2D", "Web Audio API"],
+    overviewMetrics: ["Smooth 60 FPS Maps", "London, Paris & NYC", "Cheat-Proof Hidden Moves", "Built-In AI Players"],
     metrics: ["60 FPS Bezier Cartography", "3 Cities (up to 1,212 routes)", "Zero-Cheat State Sanitizer", "BFS Evasive AI"],
+    overview:
+      "A networked multiplayer version of the Scotland Yard board game. Features 60 FPS interactive maps (London, Paris, NYC), server-side hiding of the fugitive's secret moves to prevent cheating, reachable-spot overlays for detectives, AI bots, a shared sketchpad, match replays, and synthesized sound effects.",
     summary:
       "Built purely for fun: a multi-device networked adaptation of the Ravensburger board game Scotland Yard. Features 60 FPS HTML5 Canvas vector maps (London, Paris, New York), server-side cryptographic redaction of Mister X's coordinates during hidden turns, a zero-leak 'Suspect Possibility Cloud' deduction engine, multi-source BFS evasive AI bots, collaborative detective whiteboards, post-game replay scrubber, and a pure Web Audio procedural sound synthesizer."
   },
   {
     id: "aqi-forecast-lstm",
     pillar: "ai-data",
+    overviewCategory: "AI Forecasting",
     title: "AQI-Forecast: Urban Air Quality Prediction via LSTM & HERE Traffic API",
+    overviewTitle: "24-Hour Air Quality Forecaster",
+    subtitle: "Predicts city air pollution 24 hours ahead by combining past weather data with live road traffic congestion.",
     repoPath: "DL PROJECT- NIKUNJ GUPTA 0229/",
     repoUrl: "https://github.com/Nikunj-Gupta-1/aqi-forecast-lstm",
     date: "Feb – May 2026",
     stack: ["Python", "PyTorch (2-Layer LSTM)", "Streamlit", "HERE Traffic REST API", "Pandas", "NumPy"],
+    overviewMetrics: ["24-Hour Forecasts", "Live Traffic Data", "Interactive Simulator", "Baseline Comparison"],
     metrics: ["24-Hour Sequence Window", "Live HERE jamFactor", "Mode A vs Mode B Eval", "Interactive Simulator"],
+    overview:
+      "Forecasts city air quality 24 hours ahead inside an interactive dashboard, comparing a baseline model trained on past weather and pollution data against one boosted with live road traffic congestion.",
     summary:
       "Two-layer PyTorch LSTM neural network forecasting urban Air Quality Index (AQI) 24 hours ahead by combining historical pollution/weather time-series with real-time road congestion metrics (`jamFactor`) fetched from the HERE Traffic REST API, wrapped in an interactive Streamlit simulation dashboard."
   },
   {
     id: "next-class-macos-app",
     pillar: "systems-ml",
+    overviewCategory: "Desktop Apps",
     title: "Next Class: Desktop GUI & macOS Status Bar Timetable Companion",
+    overviewTitle: "Next Class: Mac Menu Bar Timetable",
+    subtitle: "A lightweight Mac menu bar app showing a live countdown to your next class, room number, and 15-minute alerts.",
     repoPath: "timetable-app/",
     repoUrl: "https://github.com/Nikunj-Gupta-1/menubar-timetable-app",
     date: "May 2026",
     stack: ["Python", "Tkinter (Sun Valley TTK)", "Rumps (macOS Status Bar)", "py2app", "PyInstaller", "JSON"],
+    overviewMetrics: ["Lives in Menu Bar", "15-Min Alerts", "Live Countdown", "Standalone Mac App"],
     metrics: ["Dock-Free Status Bar App", "15-Min Native OS Alerts", "Live Countdown Timers", "Standalone .app Bundle"],
+    overview:
+      "A macOS scheduling tool combining a desktop timetable editor with a dock-free menu bar countdown. Shows the next class, room number, and time left, with native alerts 15 minutes before class.",
     summary:
       "Dual-interface timetable utility featuring a Sun Valley Tkinter desktop GUI and a dock-free macOS status bar app (`rumps` + `py2app` with `LSUIElement`), delivering live class countdowns, room lookups, and native macOS Notification Center & audio reminders 15 minutes before class."
   },
   {
     id: "grpc-and-gesturedeck",
     pillar: "systems-ml",
+    overviewCategory: "Tools & Vision",
     title: "Python gRPC Microservice & GestureDeck MediaPipe Controller",
+    overviewTitle: "Fast Service Bridge & Gesture Controller",
+    subtitle: "Two compact utilities: a high-speed app-to-app messaging service and a webcam hand-gesture recognizer.",
     repoPath: "gRPC project/ & gesture_control/",
     repoUrl: "https://github.com/Nikunj-Gupta-1/gesturedeck",
     date: "Jun – Jul 2026",
     stack: ["Python", "gRPC", "Protocol Buffers (Protobuf)", "MediaPipe", "OpenCV"],
+    overviewMetrics: ["Fast App Messaging", "Live Hand Tracking", "Standard Webcam Input", "2 Compact Utilities"],
     metrics: ["Protobuf Stubs (Port 50051)", "Real-Time Hand Landmarks", "Low-Latency IPC"],
+    overview:
+      "Two compact utilities: a fast backend service for structured app-to-app messaging, and GestureDeck, a real-time webcam hand-gesture recognizer.",
     summary:
       "Two focused systems utilities: (1) a low-latency Python gRPC microservice using compiled `helloworld.proto` Protocol Buffer stubs on port 50051, and (2) `GestureDeck`, a real-time webcam hand-gesture recognition engine built with MediaPipe."
   },
   {
     id: "docker-kubernetes-devsecops",
     pillar: "cyber-sec",
+    overviewCategory: "Cloud Security",
     title: "Docker & Kubernetes DevSecOps Mastery Guide",
+    overviewTitle: "Container & Cloud Security Playbook",
+    subtitle: "A practical reference guide to packaging software safely in containers and locking down cloud server clusters.",
     repoPath: "github.com/Nikunj-Gupta-1/docker-kubernetes-mastery",
     repoUrl: "https://github.com/Nikunj-Gupta-1/docker-kubernetes-mastery",
     date: "2026",
     stack: ["Docker", "Kubernetes", "RBAC", "Multi-Stage Containers", "DevSecOps"],
+    overviewMetrics: ["Safe App Packaging", "Access Control Checks", "Operations Checklists", "Public Reference Guide"],
     metrics: ["Container Hardening", "K8s RBAC & Network Policies", "Production Runbooks"],
+    overview:
+      "A public reference guide covering production security for containers and Kubernetes clusters: leaner multi-stage images, security hygiene, access control audits, and operational runbooks.",
     summary:
       "Comprehensive DevSecOps engineering reference covering container isolation, multi-stage builds, image security hygiene, Kubernetes workload orchestration, RBAC policy auditing, and cluster hardening workflows."
   }
@@ -646,7 +761,7 @@ export const ARCHIVE_PROJECTS = [
 export const EXPERIENCE = [
   {
     id: "jio-platforms",
-    role: "VAPT & Infrastructure Analytics Intern — Operations & Auditing",
+    role: "Security Testing (VAPT) & Infrastructure Analytics Intern — Operations & Auditing",
     organization: "Jio Platforms Limited (JPL)",
     location: "Mumbai, India",
     period: "May 2026 – Jul 2026",
@@ -770,23 +885,23 @@ export const RESUME_TRACKS = [
   {
     id: "ai-data",
     label: "AI Agents, LLMs & Data Science CV",
-    tag: "TRACK 01 // AI AGENTS & DATA SCIENCE",
+    tag: "TRACK 01 // AI & DATA SCIENCE",
     filename: "/resumes/Nikunj_Gupta_AI_Data_Resume.pdf",
-    focus: "Highlights local-agent ReAct runtime, Gemini ticket triage state machine, dense vector retrieval, and Jio/Leo security & ML pipelines."
+    focus: "Focuses on the private coding assistant, automated support triage, meaning-based search, and security analytics internships."
   },
   {
     id: "cyber-sec",
     label: "Cybersecurity, VAPT & AI Security CV",
-    tag: "TRACK 02 // CYBERSECURITY, VAPT & AI SECURITY",
+    tag: "TRACK 02 // CYBERSECURITY & AI SAFETY",
     filename: "/resumes/Nikunj_Gupta_Cybersecurity_General_Resume.pdf",
-    focus: "Highlights Jio Platforms VAPT internship (1,000+ servers), ASM OSINT + 'Friday' LLM copilot, OSV vulnerability benchmark, and E2EE suite."
+    focus: "Focuses on auditing 1,000+ servers at Jio Platforms, automated security scanning, TrustGate alert verification, and encrypted chat."
   },
   {
     id: "systems-ml",
     label: "Distributed Systems, ML & Software CV",
-    tag: "TRACK 03 // SYSTEMS, SWE & ML",
+    tag: "TRACK 03 // SOFTWARE & SYSTEMS",
     filename: "/resumes/Nikunj_Gupta_Software_Systems_Resume.pdf",
-    focus: "Highlights 2.0 Gbps AF_XDP + Kafka DDoS pipeline (73ms SLA), full-stack telemetry apps, and Hiroshima University robotics."
+    focus: "Focuses on the 2 Gbps DDoS detector (73 ms alerts), offline desktop apps, smart-room IoT, and robotics in Japan."
   }
 ];
 
@@ -876,79 +991,79 @@ export const PROJECT_MEDIA = {
   "local-agent": {
     cover: "/assets/projects/local-agent-arch.jpg",
     gallery: [
-      { src: "/assets/projects/local-agent-ui.jpg", caption: "Desktop App: Pre-Execution Plan Approval & Safe/Auto/Strict HITL Gate" },
-      { src: "/assets/projects/local-agent-arch.jpg", caption: "System Architecture: 2-Tier Router, Multi-Provider AI & Hybrid SQLite RAG" }
+      { src: "/assets/projects/local-agent-ui.jpg", caption: "Desktop app showing the step-by-step approval screen before running edits" },
+      { src: "/assets/projects/local-agent-arch.jpg", caption: "How requests move from planning and memory lookup to execution and review" }
     ]
   },
   "evidence-sensitivity-tester": {
     cover: "/assets/projects/trustgate-cover.jpg",
     gallery: [
-      { src: "/assets/projects/trustgate-cover.jpg", caption: "TrustGate: Propositional Minimum Evidence Gate (I ∧ V ∧ R)" },
-      { src: "/assets/projects/trustgate-benchmark.png", caption: "2026 Cross-Lab Hallucination Audit (27 Setups · 2,916 Runs)" },
-      { src: "/assets/projects/trustgate-lora.png", caption: "Apple Silicon MLX QLoRA Training Loss Curve (-98.1%)" },
-      { src: "/assets/projects/trustgate-arch.png", caption: "Deterministic Evidence-Gated Vulnerability Triage Architecture" }
+      { src: "/assets/projects/trustgate-cover.jpg", caption: "TrustGate overview: requiring three confirmed facts before approving a security alert" },
+      { src: "/assets/projects/trustgate-benchmark.png", caption: "Benchmark results comparing unsupported alert rates across major AI models" },
+      { src: "/assets/projects/trustgate-lora.png", caption: "Training error curve for the custom local model (down 98.1%)" },
+      { src: "/assets/projects/trustgate-arch.png", caption: "How TrustGate checks evidence and scans source code before flagging an issue" }
     ]
   },
   "ticket-triage-pipeline": {
     cover: "/assets/projects/ticket-triage-cover.jpg",
     gallery: [
-      { src: "/assets/projects/ticket-triage-cover.jpg", caption: "11-Stage Gemini State Machine & 0.65 Confidence Routing Gate" }
+      { src: "/assets/projects/ticket-triage-cover.jpg", caption: "11-step support pipeline routing clear tickets to draft replies and unclear ones to staff" }
     ]
   },
   "accounting-document-assistant": {
     cover: "/assets/projects/accounting-cover.jpg",
     gallery: [
-      { src: "/assets/projects/accounting-cover.jpg", caption: "8-Pass PDF/OCR Table Ingestion, Python Decimal Audit & DLP Gatekeeper" }
+      { src: "/assets/projects/accounting-cover.jpg", caption: "Document pipeline combining PDF reading, exact accounting math, and a local privacy filter" }
     ]
   },
   "autonomous-asm-platform": {
     cover: "/assets/projects/asm-cover.jpg",
     gallery: [
-      { src: "/assets/projects/asm-cover.jpg", caption: "11-Tool OSINT Recon Graph & 'Friday' Local LLM Analyst" }
+      { src: "/assets/projects/asm-cover.jpg", caption: "Automated security scanning map paired with 'Friday', the local AI report assistant" }
     ]
   },
   "multiclass-iot-nids": {
     cover: "/assets/projects/iot-nids-cover.jpg",
     gallery: [
-      { src: "/assets/projects/iot-nids-cover.jpg", caption: "7-Class IoT Anomaly Detection Engine (264,925 Flow Records)" },
-      { src: "/assets/projects/iot-nids-f1.png", caption: "Optimized XGBoost Per-Class F1-Scores (0.98 DoS / 0.89 DDoS)" }
+      { src: "/assets/projects/iot-nids-cover.jpg", caption: "7-category IoT network attack detector" },
+      { src: "/assets/projects/iot-nids-f1.png", caption: "Accuracy breakdown showing how reliably the model catches each attack type" }
     ]
   },
   "encrypted-p2p-chat-suite": {
     cover: "/assets/projects/chatapp-cover.jpg",
     gallery: [
-      { src: "/assets/projects/chatapp-cover.jpg", caption: "RSA-2048 Signed Ephemeral Diffie-Hellman (PFS) + Encrypt-then-MAC" }
+      { src: "/assets/projects/chatapp-cover.jpg", caption: "Security design protecting message contents, sender identity, and traffic patterns" }
     ]
   },
   "nipa-hybrid-datamining": {
     cover: "/assets/projects/nipa-cover.jpg",
     gallery: [
-      { src: "/assets/projects/nipa-cover.jpg", caption: "Random Forest + XGBoost + Logistic Regression Stacked Meta-Learner" }
+      { src: "/assets/projects/nipa-cover.jpg", caption: "Multi-model pipeline balancing rare attack samples and combining predictions" }
     ]
   },
   "memory-setup-offline-museum": {
     cover: "/assets/projects/memory-setup-cover.jpg",
     gallery: [
-      { src: "/assets/projects/memory-setup-cover.jpg", caption: "Offline 5-Stage Media Engine: ArcFace 512-d, KD-Tree Geo & VLM Museum" }
+      { src: "/assets/projects/memory-setup-cover.jpg", caption: "Offline desktop app organizing photos by date, city, person, and searchable descriptions" }
     ]
   },
   "ddos-detection-pipeline": {
     cover: "/assets/projects/ddos-cover.jpg",
     gallery: [
-      { src: "/assets/projects/ddos-cover.jpg", caption: "2.0 Gbps Linux AF_XDP Ring Buffer + Kafka + gRPC Ensemble Pipeline" },
-      { src: "/assets/projects/ddos-perf.png", caption: "DDoS Ensemble Confusion Matrix & Precision/Recall Performance" }
+      { src: "/assets/projects/ddos-cover.jpg", caption: "High-speed pipeline separating live traffic capture from real-time attack scoring" },
+      { src: "/assets/projects/ddos-perf.png", caption: "Model test results showing high detection accuracy with low false alarms" }
     ]
   },
   "hiroshima-robotics-vision": {
     cover: "/assets/projects/robotics-cover.jpg",
     gallery: [
-      { src: "/assets/projects/robotics-cover.jpg", caption: "30+ FPS MediaPipe 3D Pose & Gesture Teleoperation in CoppeliaSim (<50ms)" }
+      { src: "/assets/projects/robotics-cover.jpg", caption: "Real-time webcam arm and hand tracking steering a simulated robotic arm" }
     ]
   },
   "c-subset-optimizing-compiler": {
     cover: "/assets/projects/compiler-cover.jpg",
     gallery: [
-      { src: "/assets/projects/compiler-cover.jpg", caption: "6-Phase PLY LALR(1) Compiler, TAC Optimization & Register Assembler" }
+      { src: "/assets/projects/compiler-cover.jpg", caption: "Six-stage compiler converting readable source code into optimized machine instructions" }
     ]
   },
   "mini-soc-ai-lab": {
@@ -958,14 +1073,14 @@ export const PROJECT_MEDIA = {
   "multiverse-rpg-semantic-search": {
     cover: "/assets/projects/rpg-rag-cover.jpg",
     gallery: [
-      { src: "/assets/projects/rpg-rag-cover.jpg", caption: "384-d Dense Vector Retrieval Codex & THA 3 Live Agent Evals" }
+      { src: "/assets/projects/rpg-rag-cover.jpg", caption: "Meaning-based search over 135 game items alongside live coding-agent evaluations" }
     ]
   },
   "portable-smart-room-iot": {
     cover: "/assets/projects/roomframe-hero.jpg",
     gallery: [
-      { src: "/assets/projects/roomframe-hero.jpg", caption: "RoomFrame v1 (RFv1) Custom Binary Smart-Room Hardware Fleet" },
-      { src: "/assets/projects/roomframe-arch.png", caption: "5-Node Hybrid P2P Bus & Autonomous Raspberry Pi 4 Relay Topology" }
+      { src: "/assets/projects/roomframe-hero.jpg", caption: "Hardware prototypes powering the portable smart-room IoT system" },
+      { src: "/assets/projects/roomframe-arch.png", caption: "Layout of the five connected room devices communicating with the central hub" }
     ]
   },
   "netwatch-port-dashboard": {
@@ -979,7 +1094,7 @@ export const PROJECT_MEDIA = {
   "aqi-forecast-lstm": {
     visualKind: "aqi",
     gallery: [
-      { src: "/assets/projects/aqi-chart.png", caption: "PyTorch LSTM AQI Forecast: Mode A Baseline vs Mode B Traffic Telemetry" }
+      { src: "/assets/projects/aqi-chart.png", caption: "Forecast chart comparing baseline predictions against predictions using live traffic data" }
     ]
   },
   "next-class-macos-app": {

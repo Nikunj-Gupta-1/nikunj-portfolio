@@ -113,10 +113,10 @@ export default function ProjectModal({ project, onClose, onAskProject }) {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 id="projectModalTitle" className="font-mono text-lg sm:text-xl font-bold text-[#e6edf7]">
-                  {project.title}
+                  {project.overviewTitle || project.title}
                 </h2>
-                <p className="mt-1 font-mono text-xs text-emerald-400">
-                  {project.subtitle} • {project.date}
+                <p className="mt-1 text-xs sm:text-sm text-emerald-400">
+                  {project.subtitle} <span className="font-mono text-[#647a99]">• {project.date}</span>
                 </p>
               </div>
 
@@ -181,7 +181,7 @@ export default function ProjectModal({ project, onClose, onAskProject }) {
                     <div className="relative overflow-hidden rounded-xl border border-[#1e2d44] bg-[#05080f]">
                       <img
                         src={activeSlide.src}
-                        alt={activeSlide.caption || project.title}
+                        alt={activeSlide.caption || project.overviewTitle || project.title}
                         className="max-h-80 w-full object-contain bg-[#060a10]"
                       />
                       {gallery.length > 1 && (
@@ -235,7 +235,7 @@ export default function ProjectModal({ project, onClose, onAskProject }) {
                 )}
 
                 <div className="flex flex-wrap gap-2">
-                  {project.metrics.map((m) => (
+                  {(project.overviewMetrics || project.metrics).map((m) => (
                     <span
                       key={m}
                       className="rounded-md border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-1 font-mono text-xs font-medium text-cyan-200"
@@ -245,7 +245,28 @@ export default function ProjectModal({ project, onClose, onAskProject }) {
                   ))}
                 </div>
 
-                <p className="text-sm leading-relaxed text-[#cbd5e1]">{renderInlineText(project.summary)}</p>
+                <p className="text-sm sm:text-[15px] leading-relaxed text-[#cbd5e1]">
+                  {renderInlineText(project.overview || project.summary)}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3 border-t border-[#1e2d44]/80 pt-3">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("details")}
+                    className="font-mono text-xs font-semibold text-cyan-300 transition-colors hover:text-cyan-200 cursor-pointer"
+                  >
+                    Read technical details &amp; stack →
+                  </button>
+                  {project.architecture && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("architecture")}
+                      className="font-mono text-xs text-[#9bb0cc] transition-colors hover:text-[#e6edf7] cursor-pointer"
+                    >
+                      View system diagram →
+                    </button>
+                  )}
+                </div>
               </div>
             )}
 
@@ -263,7 +284,41 @@ export default function ProjectModal({ project, onClose, onAskProject }) {
 
             {activeTab === "details" && (
               <div className="space-y-5">
-                {project.bullets && project.bullets.length > 0 ? (
+                {project.overviewTitle && project.overviewTitle !== project.title && (
+                  <div className="rounded-lg border border-[#1e2d44] bg-[#0b111c] px-3.5 py-2.5">
+                    <div className="font-mono text-[10px] tracking-wider text-[#647a99]">
+                      TECHNICAL SPECIFICATION TITLE
+                    </div>
+                    <div className="mt-0.5 font-mono text-xs sm:text-sm font-semibold text-[#e6edf7]">
+                      {project.title}
+                    </div>
+                  </div>
+                )}
+
+                <div>
+                  <h3 className="mb-2.5 font-mono text-xs font-semibold tracking-wider text-cyan-400">
+                    TECHNICAL METRICS
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {project.metrics.map((m) => (
+                      <span
+                        key={m}
+                        className="rounded-md border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-1 font-mono text-xs font-medium text-cyan-200"
+                      >
+                        {m}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="mb-2 font-mono text-xs font-semibold tracking-wider text-cyan-400">
+                    TECHNICAL SUMMARY
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#cbd5e1]">{renderInlineText(project.summary)}</p>
+                </div>
+
+                {project.bullets && project.bullets.length > 0 && (
                   <div>
                     <h3 className="mb-2.5 font-mono text-xs font-semibold tracking-wider text-cyan-400">
                       ENGINEERING &amp; IMPLEMENTATION HIGHLIGHTS
@@ -277,8 +332,6 @@ export default function ProjectModal({ project, onClose, onAskProject }) {
                       ))}
                     </ul>
                   </div>
-                ) : (
-                  <p className="text-sm leading-relaxed text-[#cbd5e1]">{renderInlineText(project.summary)}</p>
                 )}
 
                 <div>

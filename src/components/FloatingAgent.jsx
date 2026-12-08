@@ -66,7 +66,7 @@ export default function FloatingAgent({
         ...p,
         code: `ARC-0${idx + 1}`,
         pillarLabel: p.pillar === "ai-data" ? "AI & RAG" : p.pillar === "cyber-sec" ? "Cybersecurity" : "Systems & IoT",
-        subtitle: p.metrics.slice(0, 2).join(" • ")
+        subtitle: p.subtitle || p.metrics.slice(0, 2).join(" • ")
       }))
     ],
     []
@@ -80,6 +80,8 @@ export default function FloatingAgent({
       .filter(
         (p) =>
           p.title.toLowerCase().includes(q) ||
+          (p.overviewTitle || "").toLowerCase().includes(q) ||
+          (p.subtitle || "").toLowerCase().includes(q) ||
           p.id.toLowerCase().includes(q) ||
           p.stack.some((s) => s.toLowerCase().includes(q))
       )
@@ -356,7 +358,7 @@ export default function FloatingAgent({
                         }}
                         className="inline-flex items-center gap-1 rounded-md border border-[#2e476b] bg-[#101929] px-2.5 py-1 font-mono text-[11px] text-cyan-300 hover:border-cyan-400 cursor-pointer"
                       >
-                        <span>{p.title.split(":")[0]}</span>
+                        <span>{p.overviewTitle || p.title.split(":")[0]}</span>
                         <ArrowUpRight className="h-3 w-3" />
                       </button>
                     ))}

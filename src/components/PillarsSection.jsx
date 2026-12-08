@@ -15,10 +15,10 @@ export default function PillarsSection({ onFilterPillar, onAskPillar }) {
           01 // CORE_ENGINEERING_VERTICALS
         </div>
         <h2 className="mt-1 font-mono text-2xl font-bold text-[#e6edf7] sm:text-3xl">
-          Core Engineering Verticals
+          What I Build
         </h2>
         <p className="mt-1.5 max-w-2xl text-sm text-[#9bb0cc]">
-          Hover or click a vertical to inspect technical highlights, or filter the visual showcase below.
+          Three areas of focus. Hover or click a card for technical specifics, or filter the projects below.
         </p>
       </div>
 

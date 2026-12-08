@@ -4,7 +4,7 @@ import { Command, Menu, Terminal, X, ArrowUpRight, Download } from "lucide-react
 import { PROFILE, RESUME_TRACKS } from "../data/portfolioData";
 
 const NAV_ITEMS = [
-  { href: "#pillars", idx: "01", label: "Verticals" },
+  { href: "#pillars", idx: "01", label: "Focus" },
   { href: "#projects", idx: "02", label: "Projects" },
   { href: "#experience", idx: "03", label: "Experience" },
   { href: "#skills", idx: "04", label: "Skills" },

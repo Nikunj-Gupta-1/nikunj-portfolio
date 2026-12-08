@@ -5,17 +5,17 @@ import { PROFILE } from "../data/portfolioData";
 import SpotlightCard from "./SpotlightCard";
 
 const ROLES = [
-  "AI Agents & Multi-Agent Runtimes",
-  "Neuro-Symbolic AI Security (TrustGate)",
-  "Enterprise VAPT & Network Threat ML",
-  "Distributed Systems & Edge Robotics"
+  "AI Software & Autonomous Assistants",
+  "AI Security & Alert Verification",
+  "Security Auditing & Threat Detection",
+  "High-Speed Software, Hardware & Robotics"
 ];
 
 const EXPERIENCE_TAGS = [
-  "Jio Platforms (VAPT)",
-  "Leo Technosoft (Threat ML)",
+  "Jio Platforms (Security Audits)",
+  "Leo Technosoft (Threat Detection)",
   "Hiroshima Univ. (Robotics)",
-  "BITS Pilani Dubai (TA)"
+  "BITS Pilani Dubai (Teaching Asst.)"
 ];
 
 export default function Hero({ onOpenAgent }) {
@@ -94,10 +94,10 @@ export default function Hero({ onOpenAgent }) {
               </div>
 
               <p className="max-w-xl text-sm leading-relaxed text-[#9bb0cc] sm:text-base">
-                Engineering at the intersection of <strong className="text-[#e6edf7]">Autonomous AI</strong> and{" "}
-                <strong className="text-[#e6edf7]">Offensive/Defensive Security</strong> — from multi-agent coding
-                runtimes and neuro-symbolic vulnerability gates to enterprise VAPT and real-time network threat
-                detection pipelines.
+                I build <strong className="text-[#e6edf7]">AI software</strong> and{" "}
+                <strong className="text-[#e6edf7]">cybersecurity tools</strong> — from private coding
+                assistants and systems that verify security alerts against hard evidence, to large-scale
+                server audits and software that catches attacks on live networks.
               </p>
 
               <div className="flex flex-wrap items-center gap-3">
@@ -114,7 +114,7 @@ export default function Hero({ onOpenAgent }) {
                   href="#projects"
                   className="inline-flex items-center gap-2 rounded-lg border border-[#2e476b] bg-[#101929] px-4 py-2.5 font-mono text-xs sm:text-sm font-semibold text-[#e6edf7] transition-colors hover:border-cyan-400 hover:text-cyan-300 whitespace-nowrap"
                 >
-                  <span>Explore Systems</span>
+                  <span>View Projects</span>
                   <ArrowDown className="h-4 w-4" />
                 </a>
 

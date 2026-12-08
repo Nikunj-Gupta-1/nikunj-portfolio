@@ -14,7 +14,7 @@ const ALL_PROJECTS = [
     ...p,
     code: `ARC-0${idx + 1}`,
     pillarLabel: p.pillar === "ai-data" ? "AI & RAG" : p.pillar === "cyber-sec" ? "Cybersecurity" : "Systems & IoT",
-    subtitle: p.metrics.slice(0, 2).join(" • "),
+    subtitle: p.subtitle || p.metrics.slice(0, 2).join(" • "),
     isArchive: true
   }))
 ];
@@ -30,9 +30,9 @@ export default function ProjectsSection({
   const filterTabs = [
     { id: "featured", label: `Featured (${FEATURED_PROJECT_IDS.length})` },
     { id: "all", label: `All (${ALL_PROJECTS.length})` },
-    { id: "ai-data", label: "AI & Agents" },
+    { id: "ai-data", label: "AI Software" },
     { id: "cyber-sec", label: "Cybersecurity" },
-    { id: "systems-ml", label: "Systems & ML" }
+    { id: "systems-ml", label: "Systems & Apps" }
   ];
 
   const visibleProjects =
@@ -52,10 +52,10 @@ export default function ProjectsSection({
             02 // VISUAL_SYSTEMS_SHOWCASE
           </div>
           <h2 className="mt-1 font-mono text-2xl font-bold text-[#e6edf7] sm:text-3xl">
-            {isFeaturedBento ? "Featured Engineering Systems" : "Complete Engineering Catalog"}
+            {isFeaturedBento ? "Featured Projects" : "All Projects"}
           </h2>
           <p className="mt-1.5 max-w-lg text-sm text-[#9bb0cc]">
-            Hover any card for quick actions, or click into a build to inspect diagrams, benchmarks, and full architecture notes.
+            Plain-English overviews at a glance. Click any project for system diagrams, benchmarks, and full technical details.
           </p>
         </div>
 
@@ -142,7 +142,7 @@ export default function ProjectsSection({
                       {/* Top Badges */}
                       <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2 font-mono text-[10px]">
                         <span className="truncate rounded-md border border-cyan-400/30 bg-[#060a10]/85 px-2 py-0.5 font-bold text-cyan-300 backdrop-blur-xs">
-                          [{project.code}] // {project.pillarLabel.toUpperCase()}
+                          [{project.code}] // {(project.overviewCategory || project.pillarLabel).toUpperCase()}
                         </span>
                         <span className="shrink-0 whitespace-nowrap rounded-md border border-[#1e2d44] bg-[#060a10]/85 px-2 py-0.5 text-[#9bb0cc] backdrop-blur-xs">
                           {project.date}
@@ -183,21 +183,21 @@ export default function ProjectsSection({
                       </div>
                     </div>
 
-                    {/* Minimal Card Body (No Text Walls!) */}
+                    {/* Plain-English Card Body */}
                     <div className="p-4 sm:p-5">
                       <h3 className="font-mono text-base font-bold leading-snug text-[#e6edf7] line-clamp-2 group-hover:text-cyan-300 transition-colors">
-                        {project.title}
+                        {project.overviewTitle || project.title}
                       </h3>
-                      <p className="mt-1.5 text-xs text-[#9bb0cc] line-clamp-1">
+                      <p className="mt-2 text-[13px] leading-relaxed text-[#9bb0cc] line-clamp-3">
                         {project.subtitle}
                       </p>
                     </div>
                   </div>
 
-                  {/* Only 2 Key Metric Pills at Bottom */}
+                  {/* Only 2 Key Plain-English Highlights at Bottom */}
                   <div className="flex items-center justify-between gap-2 px-4 pb-4 sm:px-5 sm:pb-5">
                     <div className="flex flex-wrap gap-1.5">
-                      {project.metrics.slice(0, 2).map((metric) => (
+                      {(project.overviewMetrics || project.metrics).slice(0, 2).map((metric) => (
                         <span
                           key={metric}
                           className="rounded border border-[#1e2d44] bg-[#101929] px-2 py-0.5 font-mono text-[11px] text-[#e6edf7]"
@@ -227,7 +227,7 @@ export default function ProjectsSection({
           {isFeaturedBento ? (
             <>
               <Layers className="h-4 w-4 text-cyan-400" />
-              <span>View All {ALL_PROJECTS.length} Projects (Flagships + Archive)</span>
+              <span>View All {ALL_PROJECTS.length} Projects</span>
             </>
           ) : (
             <>

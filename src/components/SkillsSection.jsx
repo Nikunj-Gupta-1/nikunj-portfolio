@@ -31,7 +31,7 @@ export default function SkillsSection({ onSelectProject }) {
         ...p,
         code: `ARC-0${idx + 1}`,
         pillarLabel: p.pillar === "ai-data" ? "AI & RAG" : p.pillar === "cyber-sec" ? "Cybersecurity" : "Systems & IoT",
-        subtitle: p.metrics.slice(0, 2).join(" • ")
+        subtitle: p.subtitle || p.metrics.slice(0, 2).join(" • ")
       }))
     ];
     return Object.fromEntries(all.map((p) => [p.id, p]));
@@ -156,7 +156,7 @@ export default function SkillsSection({ onSelectProject }) {
                 onClick={() => onSelectProject(proj)}
                 className="inline-flex items-center gap-1 rounded-md border border-[#2e476b] bg-[#101929] px-2.5 py-1 font-mono text-[11px] font-medium text-cyan-300 transition-colors hover:border-cyan-400 hover:bg-cyan-400/10 cursor-pointer"
               >
-                <span>{proj.title.split(":")[0]}</span>
+                <span>{proj.overviewTitle || proj.title.split(":")[0]}</span>
                 <ArrowUpRight className="h-3 w-3" />
               </button>
             ))
