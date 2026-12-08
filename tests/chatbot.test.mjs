@@ -309,7 +309,7 @@ test("processChatRequest sends OpenRouter headers/payload without reasoning para
   assert.equal(calls[0].init.headers["X-Title"], "portfolio-test");
   assert.equal(calls[0].body.model, "openrouter/free");
   assert.equal(calls[0].body.max_tokens, 1024);
-  assert.equal("reasoning" in calls[0].body, false);
+  assert.deepEqual(calls[0].body.reasoning, { enabled: false });
 
   assert.equal(res.statusCode, 200);
   assert.equal(res.payload.provider, "openrouter (google/gemma-4-31b-it:free)");
@@ -347,11 +347,11 @@ test("processChatRequest fails over to fallback model on 404 data-policy, 429, e
   ];
 
   for (const primaryFail of failureScenarios) {
-    const seenModels = [];
+    const seenRequests = [];
     let attempt = 0;
     const fakeFetch = async (_url, init) => {
       const body = JSON.parse(init.body);
-      seenModels.push({ model: body.model, maxTokens: body.max_tokens });
+      seenRequests.push(body);
       attempt += 1;
       if (attempt === 1) {
         return primaryFail();
@@ -361,7 +361,7 @@ test("processChatRequest fails over to fallback model on 404 data-policy, 429, e
         status: 200,
         async json() {
           return {
-            model: "mistralai/mistral-small-3.2-24b-instruct",
+            model: "meta-llama/llama-3.1-8b-instruct",
             choices: [{ message: { content: "Fallback reply OK." } }]
           };
         }
@@ -375,12 +375,14 @@ test("processChatRequest fails over to fallback model on 404 data-policy, 429, e
       fetchImpl: fakeFetch
     });
 
-    assert.equal(seenModels.length, 2);
-    assert.equal(seenModels[0].model, "openrouter/free");
-    assert.equal(seenModels[0].maxTokens, 1024);
-    assert.equal(seenModels[1].model, "mistralai/mistral-small-3.2-24b-instruct");
-    assert.equal(seenModels[1].maxTokens, 800);
-    assert.equal(res.payload.provider, "openrouter (mistralai/mistral-small-3.2-24b-instruct)");
+    assert.equal(seenRequests.length, 2);
+    assert.equal(seenRequests[0].model, "openrouter/free");
+    assert.equal(seenRequests[0].max_tokens, 1024);
+    assert.deepEqual(seenRequests[0].reasoning, { enabled: false });
+    assert.equal(seenRequests[1].model, "meta-llama/llama-3.1-8b-instruct");
+    assert.equal(seenRequests[1].max_tokens, 900);
+    assert.equal("reasoning" in seenRequests[1], false);
+    assert.equal(res.payload.provider, "openrouter (meta-llama/llama-3.1-8b-instruct)");
     assert.equal(res.payload.reply, "Fallback reply OK.");
   }
 });
@@ -478,8 +480,52 @@ test("processChatRequest reports fallbackReason 'timeout' when all attempts thro
     fetchImpl: fakeFetch
   });
 
-  assert.equal(fetchCalls, 2);
+  assert.equal(fetchCalls, 3);
   assert.equal(res.statusCode, 200);
   assert.equal(res.payload.provider, "local-knowledge-engine");
   assert.equal(res.payload.fallbackReason, "timeout");
+});
+
+test("processChatRequest retries the same free model without reasoning if HTTP 400 rejects the reasoning parameter", async () => {
+  const seenRequests = [];
+  let attempt = 0;
+  const fakeFetch = async (_url, init) => {
+    seenRequests.push(JSON.parse(init.body));
+    attempt += 1;
+    if (attempt === 1) {
+      return {
+        ok: false,
+        status: 400,
+        async text() {
+          return "Unsupported parameter: reasoning";
+        }
+      };
+    }
+    return {
+      ok: true,
+      status: 200,
+      async json() {
+        return {
+          model: "google/gemma-4-26b-a4b-it:free",
+          choices: [{ message: { content: "Free retry succeeded." } }]
+        };
+      }
+    };
+  };
+
+  const res = await processChatRequest({
+    message: "Tell me about TrustGate",
+    history: [],
+    env: { OPENROUTER_API_KEY: "sk-or-v1-test-key" },
+    fetchImpl: fakeFetch
+  });
+
+  assert.equal(seenRequests.length, 2);
+  assert.equal(seenRequests[0].model, "openrouter/free");
+  assert.deepEqual(seenRequests[0].reasoning, { enabled: false });
+  assert.equal(seenRequests[1].model, "openrouter/free");
+  assert.equal("reasoning" in seenRequests[1], false);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.payload.provider, "openrouter (google/gemma-4-26b-a4b-it:free)");
+  assert.equal(res.payload.reply, "Free retry succeeded.");
 });

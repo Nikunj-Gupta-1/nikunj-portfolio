@@ -6,7 +6,8 @@ const SYSTEM_PROMPT = buildAgentSystemPrompt();
 export const OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
 export const DEFAULT_OPENROUTER_MODEL = "openrouter/free";
 export const DEFAULT_OPENROUTER_FALLBACK_MODELS = [
-  "mistralai/mistral-small-3.2-24b-instruct"
+  "meta-llama/llama-3.1-8b-instruct",
+  "openai/gpt-4o-mini"
 ];
 const DEFAULT_SITE_URL = "https://nikunj-gupta.netlify.app";
 const DEFAULT_APP_TITLE = "nikunj-agent portfolio assistant";
@@ -114,10 +115,21 @@ async function callOpenRouterModel({
   messages,
   siteUrl,
   appTitle,
-  timeoutMs = 12000,
-  fetchImpl = fetch
+  timeoutMs = 9000,
+  fetchImpl = fetch,
+  disableReasoning = isFreeOpenRouterModel(model)
 }) {
-  const maxTokens = isFreeOpenRouterModel(model) ? 1024 : 800;
+  const maxTokens = isFreeOpenRouterModel(model) ? 1024 : 900;
+  const payload = {
+    model,
+    messages,
+    temperature: 0.25,
+    top_p: 0.95,
+    max_tokens: maxTokens
+  };
+  if (disableReasoning) {
+    payload.reasoning = { enabled: false };
+  }
 
   const response = await fetchImpl(OPENROUTER_ENDPOINT, {
     method: "POST",
@@ -128,17 +140,23 @@ async function callOpenRouterModel({
       "X-Title": appTitle
     },
     signal: AbortSignal.timeout(timeoutMs),
-    body: JSON.stringify({
-      model,
-      messages,
-      temperature: 0.25,
-      top_p: 0.95,
-      max_tokens: maxTokens
-    })
+    body: JSON.stringify(payload)
   });
 
   if (!response.ok) {
     const errText = await response.text();
+    if (disableReasoning && response.status === 400 && /reasoning/i.test(errText)) {
+      return callOpenRouterModel({
+        apiKey,
+        model,
+        messages,
+        siteUrl,
+        appTitle,
+        timeoutMs,
+        fetchImpl,
+        disableReasoning: false
+      });
+    }
     const err = new Error(`OpenRouter (${model}) HTTP ${response.status}: ${errText.slice(0, 220)}`);
     err.status = response.status;
     throw err;
@@ -197,7 +215,7 @@ export async function processChatRequest({
     const messages = buildChatMessages(cleanMessage, history);
     const siteUrl = String(env.OPENROUTER_SITE_URL || "").trim() || DEFAULT_SITE_URL;
     const appTitle = String(env.OPENROUTER_APP_TITLE || "").trim() || DEFAULT_APP_TITLE;
-    const timeoutMs = Number(env.OPENROUTER_TIMEOUT_MS) || 12000;
+    const timeoutMs = Number(env.OPENROUTER_TIMEOUT_MS) || 9000;
 
     for (const model of modelsToTry) {
       try {

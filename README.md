@@ -4,7 +4,7 @@
 [![Cloudflare Pages](https://img.shields.io/badge/Deploy-Cloudflare%20Pages-F38020?logo=cloudflarepages&logoColor=white)](https://pages.cloudflare.com)
 [![Focus](https://img.shields.io/badge/Focus-AI%20%2B%20Cybersecurity-f59e0b)](#core-engineering-identity-3-verticals)
 [![AI Agent](https://img.shields.io/badge/AI%20Agent-OpenRouter%20%7C%20Local%20RAG-22d3ee)](#floating-ai-command-agent-nikunj-agent-v27)
-[![Tests](https://img.shields.io/badge/Unit%20Tests-17%2F17%20Passing-10b981)](#quick-start--local-development)
+[![Tests](https://img.shields.io/badge/Unit%20Tests-18%2F18%20Passing-10b981)](#quick-start--local-development)
 
 An animated, visual-first **Terminal / Command-Center Engineering Portfolio** and **Serverless AI Agent (`nikunj-agent`)** built with **Vite + React 19 + Tailwind CSS v4 + Motion (`motion/react`)** for **Nikunj Gupta** — Final-year Computer Science & Data Science student at **BITS Pilani, Dubai Campus** focused on the intersection of **AI + Cybersecurity**.
 
@@ -39,7 +39,7 @@ Accessible globally via the floating pill or `⌘K`, **`nikunj-agent`** answers 
 [Browser UI: POST /api/chat]
        │
        ├──► Tier 0: CLI Slash Commands (/help, /archive, /projects, /experience, /skills, /resumes) & Privacy Gate (0ms)
-       ├──► Tier 1: OpenRouter API via OPENROUTER_API_KEY (`openrouter/free` free router ──► cheap fallback `mistralai/mistral-small-3.2-24b-instruct`)
+       ├──► Tier 1: OpenRouter API via OPENROUTER_API_KEY (`openrouter/free` free router ──► fast fallbacks `meta-llama/llama-3.1-8b-instruct`, `openai/gpt-4o-mini`)
        └──► Tier 2: Built-In Deterministic Local Knowledge-Base RAG Fallback (src/utils/localAgentFallback.js)
 ```
 
@@ -72,7 +72,7 @@ portfolio-website/
 ├── scripts/
 │   └── build_sanitized_resumes.py    # Typst compiler script stripping phone numbers & student IDs from public PDFs
 └── tests/
-    └── chatbot.test.mjs              # Automated Node test suite (17/17 tests)
+    └── chatbot.test.mjs              # Automated Node test suite (18/18 tests)
 ```
 
 ---
