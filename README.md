@@ -12,9 +12,9 @@ An animated, visual-first **Terminal / Command-Center Engineering Portfolio** an
 
 ## ✨ Key UX & Animation Highlights (`v3.0`)
 
-* **Progressive Disclosure Bento Architecture:** Showcases **8 Featured Flagships** in an asymmetric `2 + 3 + 3` Bento grid with mouse-tracking radial spotlights, cover artwork/charts, and 2 concise metric pills at rest — with an animated **"View All 21 Projects"** toggle and vertical filter pills (`AI & Agents`, `Cybersecurity`, `Systems & ML`) revealing all **12 Flagship + 9 Archive Systems**.
+* **Progressive Disclosure Bento Architecture:** Showcases **8 Featured Flagships** in an asymmetric `2 + 3 + 3` Bento grid with mouse-tracking radial spotlights, cover artwork/charts, and 2 concise metric pills at rest — with an animated **"View All 22 Projects"** toggle and vertical filter pills (`AI & Agents`, `Cybersecurity`, `Systems & ML`) revealing all **12 Flagship + 10 Archive Systems**.
 * **Tabbed Project Inspector Modal:** Clicking any project opens a 3-tab modal (**Overview & Visuals** gallery carousel, **System Architecture** pipeline diagrams, and **Engineering Deep-Dive** highlights + stack).
-* **Floating `⌘K` Command Palette & AI Agent:** Persistent bottom-right trigger (`⌘K`) launches a glassmorphic overlay with instant 21-project jump search and multi-tier serverless chat (`/api/chat`).
+* **Floating `⌘K` Command Palette & AI Agent:** Persistent bottom-right trigger (`⌘K`) launches a glassmorphic overlay with instant 22-project jump search and multi-tier serverless chat (`/api/chat`).
 * **Interactive Verticals, Experience Accordion & Skill Provenance:** Expandable experience logs, dual-row infinite tech marquee, and hover/click skill provenance links that map tools directly to the projects where they were built.
 
 ---
@@ -31,7 +31,7 @@ An animated, visual-first **Terminal / Command-Center Engineering Portfolio** an
 
 ## 🤖 Floating AI Command Agent (`nikunj-agent v2.7`)
 
-Accessible globally via the floating pill or `⌘K`, **`nikunj-agent`** answers technical and recruiter questions across **all 21 engineering projects** (**12 Flagship Systems** + **9 Archive & Hobby Projects**: *miniSOC AI SOC Lab*, *LLM Coursework Suite & THA 3 Evals*, *Portable Smart Room IoT & RoomFrame v1*, *NetWatch Socket Security Auditor*, *Digital Scotland Yard*, *AQI-Forecast LSTM*, *Next Class macOS Status Bar App*, *gRPC / GestureDeck*, and *Docker & Kubernetes DevSecOps Mastery*).
+Accessible globally via the floating pill or `⌘K`, **`nikunj-agent`** answers technical and recruiter questions across **all 22 engineering projects** (**12 Flagship Systems** + **10 Archive & Hobby Projects**: *Memoryarium Cross-Platform Photo Suite*, *miniSOC AI SOC Lab*, *LLM Coursework Suite & THA 3 Evals*, *Portable Smart Room IoT & RoomFrame v1*, *NetWatch Socket Security Auditor*, *Digital Scotland Yard*, *AQI-Forecast LSTM*, *Next Class macOS Status Bar App*, *gRPC / GestureDeck*, and *Docker & Kubernetes DevSecOps Mastery*).
 
 ### 3-Tier Serverless OpenRouter + Local RAG Cascade (`/api/chat`)
 
@@ -64,7 +64,7 @@ portfolio-website/
 │   ├── main.jsx                      # React 19 entrypoint
 │   ├── index.css                     # Tailwind CSS v4 + Obsidian Command-Center tokens & animations
 │   ├── components/                   # Navbar, Hero, Pillars, Projects Bento, Modal, Experience, Skills, Contact, FloatingAgent
-│   ├── data/portfolioData.js         # Master 21-project dataset, visual mappings, skill provenance & system prompt
+│   ├── data/portfolioData.js         # Master 22-project dataset, visual mappings, skill provenance & system prompt
 │   ├── server/chatCore.js            # Shared OpenRouter + Local RAG routing engine (free router -> cheap fallback -> local RAG)
 │   └── utils/
 │       ├── localAgentFallback.js     # Deterministic retrieval & synthesis engine for offline/zero-key operation

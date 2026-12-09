@@ -29,7 +29,7 @@ export default function SkillsSection({ onSelectProject }) {
       ...FLAGSHIP_PROJECTS,
       ...ARCHIVE_PROJECTS.map((p, idx) => ({
         ...p,
-        code: `ARC-0${idx + 1}`,
+        code: `ARC-${String(idx + 1).padStart(2, "0")}`,
         pillarLabel: p.pillar === "ai-data" ? "AI & RAG" : p.pillar === "cyber-sec" ? "Cybersecurity" : "Systems & IoT",
         subtitle: p.subtitle || p.metrics.slice(0, 2).join(" • ")
       }))

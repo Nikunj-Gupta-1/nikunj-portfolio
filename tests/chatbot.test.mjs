@@ -23,10 +23,10 @@ import { handler as netlifyChatHandler } from "../netlify/functions/chat.mjs";
 import { onRequestPost as cloudflareChatHandler } from "../functions/api/chat.js";
 import { renderMarkdown } from "../src/utils/markdown.js";
 
-test("Portfolio data has 3 equal pillars, 12 flagship projects (4 per pillar), and 9 archive projects", () => {
+test("Portfolio data has 3 equal pillars, 12 flagship projects (4 per pillar), and 10 archive projects", () => {
   assert.equal(PILLARS.length, 3);
   assert.equal(FLAGSHIP_PROJECTS.length, 12);
-  assert.equal(ARCHIVE_PROJECTS.length, 9);
+  assert.equal(ARCHIVE_PROJECTS.length, 10);
   assert.equal(RESUME_TRACKS.length, 3);
 
   for (const pillar of PILLARS) {
@@ -70,6 +70,7 @@ test("Privacy Guardrail: No phone numbers, student ID, personal paths, or privat
 
 test("Local Agent Fallback answers queries on Flagship, Hidden/Archive Projects, Internships, and Privacy", () => {
   const archiveReply = generateLocalAgentResponse("What are the smaller or hobby projects not on the main grid?");
+  assert.match(archiveReply, /Memoryarium/);
   assert.match(archiveReply, /miniSOC/);
   assert.match(archiveReply, /Digital Scotland Yard/);
   assert.match(archiveReply, /Multiverse RPG/);
@@ -100,12 +101,18 @@ test("Local Agent Fallback answers queries on Flagship, Hidden/Archive Projects,
   assert.doesNotMatch(privacyReply, /814 8234/);
 });
 
-test("Local Agent Fallback answers queries on Memory Setup and Accounting Document Assistant", () => {
+test("Local Agent Fallback answers queries on Memory Setup, Memoryarium, and Accounting Document Assistant", () => {
   const memoryReply = generateLocalAgentResponse("Tell me about Memory Setup");
   assert.match(memoryReply, /Offline Museum/);
   assert.match(memoryReply, /ArcFace/);
   assert.match(memoryReply, /2\.5 GB/);
   assert.match(memoryReply, /HTTP 206/);
+
+  const memoryariumReply = generateLocalAgentResponse("Tell me about Memoryarium");
+  assert.match(memoryariumReply, /SwiftUI/);
+  assert.match(memoryariumReply, /AuraFace-v1/);
+  assert.match(memoryariumReply, /llama\.cpp/);
+  assert.match(memoryariumReply, /Polar\.sh/);
 
   const accountingReply = generateLocalAgentResponse("How does the accounting document assistant prevent hallucinations?");
   assert.match(accountingReply, /Decimal/);
@@ -121,6 +128,7 @@ test("Project repository links point to Nikunj-Gupta-1 GitHub repos and omit pri
     assert.match(project.repoUrl, /^https:\/\/github\.com\/Nikunj-Gupta-1\/[A-Za-z0-9_.-]+$/);
   }
   const byId = Object.fromEntries(all.map((p) => [p.id, p]));
+  assert.equal(byId["memoryarium-offline-photo-suite"].repoUrl, undefined);
   assert.equal(byId["portable-smart-room-iot"].repoUrl, undefined);
   assert.equal(byId["multiverse-rpg-semantic-search"].repoUrl, undefined);
   assert.equal(byId["hiroshima-robotics-vision"].repoUrl, undefined);

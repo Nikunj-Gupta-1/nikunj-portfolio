@@ -30,6 +30,51 @@ export default function ProjectVisualBanner({ project, className = "h-48 sm:h-52
 }
 
 function VectorProjectGraphic({ kind }) {
+  if (kind === "memoryarium") {
+    return (
+      <svg viewBox="0 0 640 360" className="h-full w-full transition-transform duration-500 group-hover:scale-105">
+        <defs>
+          <radialGradient id="memGlow" cx="50%" cy="50%" r="60%">
+            <stop offset="0%" stopColor="#10b981" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#05080f" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="640" height="360" fill="#060a10" />
+        <rect width="640" height="360" fill="url(#memGlow)" />
+        <g stroke="#1e2d44" strokeWidth="1" opacity="0.5">
+          {[60, 120, 180, 240, 300].map((y) => (
+            <line key={y} x1="0" y1={y} x2="640" y2={y} />
+          ))}
+          {[120, 240, 360, 480].map((x) => (
+            <line key={x} x1={x} y1="0" x2={x} y2="360" />
+          ))}
+        </g>
+        {/* Desktop App Window */}
+        <rect x="64" y="88" width="212" height="184" rx="14" fill="#0b111c" stroke="#22d3ee" strokeWidth="2" />
+        <text x="170" y="130" textAnchor="middle" fill="#22d3ee" fontSize="13" fontFamily="JetBrains Mono" fontWeight="700">MAC + WIN</text>
+        <text x="170" y="154" textAnchor="middle" fill="#9bb0cc" fontSize="11" fontFamily="JetBrains Mono">SwiftUI / WebView2</text>
+        <rect x="92" y="176" width="156" height="26" rx="6" fill="#10b981" fillOpacity="0.15" stroke="#10b981" strokeOpacity="0.5" />
+        <text x="170" y="193" textAnchor="middle" fill="#6ee7b7" fontSize="10" fontFamily="JetBrains Mono">llama.cpp + AuraFace</text>
+        <rect x="92" y="214" width="156" height="26" rx="6" fill="#22d3ee" fillOpacity="0.12" stroke="#22d3ee" strokeOpacity="0.45" />
+        <text x="170" y="231" textAnchor="middle" fill="#67e8f9" fontSize="10" fontFamily="JetBrains Mono">MapLibre + FTS5</text>
+
+        {/* Wi-Fi Sync Link */}
+        <path d="M 280 180 L 396 180" stroke="#10b981" strokeWidth="2.5" strokeDasharray="6 6" />
+        <circle cx="338" cy="180" r="18" fill="#0b111c" stroke="#10b981" strokeWidth="1.8" />
+        <text x="338" y="184" textAnchor="middle" fill="#10b981" fontSize="10" fontFamily="JetBrains Mono" fontWeight="700">TLS</text>
+
+        {/* iOS Companion Device */}
+        <rect x="404" y="96" width="156" height="168" rx="22" fill="#0b111c" stroke="#10b981" strokeWidth="2" />
+        <text x="482" y="142" textAnchor="middle" fill="#10b981" fontSize="13" fontFamily="JetBrains Mono" fontWeight="700">iOS POCKET</text>
+        <text x="482" y="166" textAnchor="middle" fill="#9bb0cc" fontSize="11" fontFamily="JetBrains Mono">QR Wi-Fi Sync</text>
+        <circle cx="452" cy="212" r="16" fill="#22d3ee" fillOpacity="0.18" stroke="#22d3ee" />
+        <circle cx="512" cy="212" r="16" fill="#10b981" fillOpacity="0.18" stroke="#10b981" />
+        <text x="452" y="216" textAnchor="middle" fill="#67e8f9" fontSize="9" fontFamily="JetBrains Mono">MAP</text>
+        <text x="512" y="216" textAnchor="middle" fill="#6ee7b7" fontSize="9" fontFamily="JetBrains Mono">LIVE</text>
+      </svg>
+    );
+  }
+
   if (kind === "minisoc") {
     return (
       <svg viewBox="0 0 640 360" className="h-full w-full transition-transform duration-500 group-hover:scale-105">

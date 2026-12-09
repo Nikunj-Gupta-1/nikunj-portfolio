@@ -28,7 +28,7 @@ export function generateLocalAgentResponse(rawInput) {
       "### `nikunj-agent v2.7` — Command Reference",
       "- `/whoami` — Core **AI + Cybersecurity** profile, 3 verticals (`01. AI Agents`, `02. Cybersecurity & VAPT`, `03. Distributed Systems & ML`) & BITS Pilani education (`8.6 CGPA`)",
       `- \`/projects\` — Summary of the **${FLAGSHIP_PROJECTS.length} Flagship Engineering Systems** across all 3 verticals`,
-      `- \`/archive\` — Inspect the **${ARCHIVE_PROJECTS.length} Additional & Hobby Projects** (\`miniSOC AI Lab\`, \`LLM Coursework & THA 3\`, \`RoomFrame v1 IoT\`, \`NetWatch\`, \`Scotland Yard\`, \`AQI-Forecast\`, \`Next Class\`, \`gRPC/GestureDeck\`, \`Docker/K8s DevSecOps\`)`,
+      `- \`/archive\` — Inspect the **${ARCHIVE_PROJECTS.length} Additional & Hobby Projects** (\`Memoryarium Suite\`, \`miniSOC AI Lab\`, \`LLM Coursework & THA 3\`, \`RoomFrame v1 IoT\`, \`NetWatch\`, \`Scotland Yard\`, \`AQI-Forecast\`, \`Next Class\`, \`gRPC/GestureDeck\`, \`Docker/K8s DevSecOps\`)`,
       "- `/experience` — Internships at **Jio Platforms (VAPT)**, **Leo Technosoft (Threat ML)**, **Hiroshima University (Japan)** & **BITS TAships**",
       "- `/skills` — Full technical stack grouped by domain",
       "- `/resumes` — Direct links to download the 3 privacy-sanitized Resume PDFs",
@@ -84,6 +84,7 @@ export function generateLocalAgentResponse(rawInput) {
     q.includes("hidden") ||
     q.includes("hobby") ||
     q.includes("archive") ||
+    q.includes("all 22") ||
     q.includes("all 21") ||
     q.includes("all 20") ||
     q.includes("all 16") ||
@@ -98,7 +99,7 @@ export function generateLocalAgentResponse(rawInput) {
           `${i + 1}. **${p.title}** (\`${p.date}\`)\n   - **Stack:** \`${p.stack.join("`, `")}\`\n   - **Highlights:** ${p.summary}`
       ),
       "",
-      "*Ask me about any specific one (e.g., \"Tell me about miniSOC\", \"Tell me about RoomFrame v1 IoT\", \"How does Digital Scotland Yard prevent cheating?\", or \"Tell me about Multiverse RPG & THA 3\") for a deep dive!*"
+      "*Ask me about any specific one (e.g., \"Tell me about Memoryarium\", \"Tell me about miniSOC\", \"Tell me about RoomFrame v1 IoT\", \"How does Digital Scotland Yard prevent cheating?\", or \"Tell me about Multiverse RPG & THA 3\") for a deep dive!*"
     ].join("\n");
   }
 
@@ -114,7 +115,7 @@ export function generateLocalAgentResponse(rawInput) {
     ].join("\n");
   }
 
-  // Specific Project Matching (Checks all 21 projects: 12 Flagship + 9 Archive)
+  // Specific Project Matching (Checks all 22 projects: 12 Flagship + 10 Archive)
   const allProjects = [
     ...FLAGSHIP_PROJECTS.map((p) => ({ ...p, isFlagship: true })),
     ...ARCHIVE_PROJECTS.map((p) => ({ ...p, isFlagship: false }))
@@ -130,6 +131,7 @@ export function generateLocalAgentResponse(rawInput) {
     { id: "encrypted-p2p-chat-suite", terms: ["chatapp", "p2p", "diffie-hellman", "encrypted chat", "aes-256", "hmac", "perfect forward secrecy", "traffic padding"] },
     { id: "nipa-hybrid-datamining", terms: ["nipa", "smote", "anova", "ciciot2023", "dm-project", "stacked ensemble"] },
     { id: "memory-setup-offline-museum", terms: ["memory setup", "memory_setup", "memory-setup", "offline museum", "moondream", "arcface", "buffalo_l", "kd-tree", "fts5", "http 206", "remote family share", "tailscale"] },
+    { id: "memoryarium-offline-photo-suite", terms: ["memoryarium", "memory arium", "memoryariummac", "memoryariumios", "memorykit", "auraface", "polar.sh", "pocket museum", "llama.cpp", "world.pmtiles"] },
     { id: "ddos-detection-pipeline", terms: ["ddos", "af_xdp", "af_packet", "kafka", "73ms", "73 ms", "2.0 gbps", "2 gbps", "lts-files", "healthcare predictor"] },
     { id: "hiroshima-robotics-vision", terms: ["hiroshima", "robot", "teleoperation", "coppeliasim", "mediapipe", "inverse kinematics", "hip"] },
     { id: "c-subset-optimizing-compiler", terms: ["compiler", "ply", "lex-yacc", "lalr", "three-address", "tac", "constant folding", "ccp"] },
@@ -240,8 +242,8 @@ export function generateLocalAgentResponse(rawInput) {
     "",
     "- **01. AI Agents, LLMs & AI Security:** Built `local-agent` (zero-framework 3-agent `Planner`/`Executor`/`Critic` runtime with hybrid BM25+vector RAG and HITL gates), `TrustGate` (neuro-symbolic OSV benchmark, 2026 frontier eval, Apple MLX QLoRA fine-tuning & AST reachability scanner), `Accounting Document Assistant` (deterministic `Decimal` + 8-pass OCR/table RAG with a local DLP gatekeeper), and an 11-stage `Google Gemini` support triage state machine.",
     "- **02. Cybersecurity, VAPT & Threat Intelligence:** Automated Nessus compliance & API/K8s VAPT across `1,000+` enterprise servers at **Jio Platforms**, unified 11 OSINT CLI tools with `'Friday'` (`asm-tool` + `CYBER_MultiTool`), built `miniSOC` (Wazuh 4.14 + OpenSearch + Sysmon + OpenRouter AI triage lab), and engineered `264k`-flow IoT NIDS / `NIPA` stacked ensembles + an `RSA/Diffie-Hellman` PFS E2EE chat suite.",
-    "- **03. Distributed Systems, ML & Software Engineering:** Built `Memory Setup` (offline 5-stage media intelligence engine with `<2.5 GB` RAM VLM, `15k`-city KD-Tree geocoder, ArcFace clustering, HTTP `206` video museum & remote share), a `2.0 Gbps` Linux `AF_XDP` + `Kafka` + `gRPC` DDoS pipeline (`73ms` SLA at **Leo Technosoft**), `RoomFrame v1` custom binary IoT protocol (`-98.07%` traffic), a `30+ FPS` MediaPipe-to-CoppeliaSim robotics controller at **Hiroshima University (Japan)**, and an optimizing `LALR(1) C Compiler`.",
+    "- **03. Distributed Systems, ML & Software Engineering:** Built `Memory Setup` & `Memoryarium` (offline 5-stage media intelligence & cross-platform macOS/Windows/iOS photo suites with `<2.5–3 GB` RAM local VLMs, `15k`-city KD-Tree geocoding, ArcFace/`AuraFace-v1`, offline MapLibre maps, and Wi-Fi sync), a `2.0 Gbps` Linux `AF_XDP` + `Kafka` + `gRPC` DDoS pipeline (`73ms` SLA at **Leo Technosoft**), `RoomFrame v1` custom binary IoT protocol (`-98.07%` traffic), a `30+ FPS` MediaPipe-to-CoppeliaSim robotics controller at **Hiroshima University (Japan)**, and an optimizing `LALR(1) C Compiler`.",
     "",
-    "*Tip: Ask about a specific project (including `TrustGate`, `miniSOC`, `Memory Setup`, `RoomFrame v1`, `Accounting Document Assistant`, `NetWatch`, or `Digital Scotland Yard`), or type `/archive`, `/experience`, or `/help`!*"
+    "*Tip: Ask about a specific project (including `TrustGate`, `Memoryarium`, `miniSOC`, `Memory Setup`, `RoomFrame v1`, `Accounting Document Assistant`, `NetWatch`, or `Digital Scotland Yard`), or type `/archive`, `/experience`, or `/help`!*"
   ].join("\n");
 }

@@ -23,7 +23,7 @@ const QUICK_PROMPTS = [
     prompt: "Tell me about local-agent's 3-agent collaboration loop and hybrid BM25 vector RAG."
   },
   {
-    label: "Archive (9)",
+    label: `Archive (${ARCHIVE_PROJECTS.length})`,
     prompt: "/archive"
   },
   {
@@ -38,7 +38,7 @@ const INITIAL_GREETING = {
   provider: "system-ready",
   content: [
     "### Welcome to `nikunj-agent v2.7` (Floating Command AI)",
-    "Connected to Nikunj Gupta's complete **21-project** knowledge base (`12` Flagships including `local-agent`, `TrustGate`, `Memory Setup`, `Accounting RAG` + `9` Archive builds including `miniSOC` and `RoomFrame v1`), plus **Jio Platforms**, **Leo Technosoft**, and **Hiroshima University**.",
+    "Connected to Nikunj Gupta's complete **22-project** knowledge base (`12` Flagships including `local-agent`, `TrustGate`, `Memory Setup`, `Accounting RAG` + `10` Archive builds including `Memoryarium`, `miniSOC`, and `RoomFrame v1`), plus **Jio Platforms**, **Leo Technosoft**, and **Hiroshima University**.",
     "",
     "- Type a question, click a **Quick Prompt**, search any project name to jump straight to its modal, or run `/archive` / `/help`."
   ].join("\n")
@@ -64,7 +64,7 @@ export default function FloatingAgent({
       ...FLAGSHIP_PROJECTS,
       ...ARCHIVE_PROJECTS.map((p, idx) => ({
         ...p,
-        code: `ARC-0${idx + 1}`,
+        code: `ARC-${String(idx + 1).padStart(2, "0")}`,
         pillarLabel: p.pillar === "ai-data" ? "AI & RAG" : p.pillar === "cyber-sec" ? "Cybersecurity" : "Systems & IoT",
         subtitle: p.subtitle || p.metrics.slice(0, 2).join(" • ")
       }))
@@ -264,7 +264,7 @@ export default function FloatingAgent({
                   </div>
                   <Sparkles className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
                   <span className="truncate font-semibold text-[#e6edf7]">
-                    nikunj-agent v2.7 — 21-Project Knowledge Base
+                    nikunj-agent v2.7 — 22-Project Knowledge Base
                   </span>
                 </div>
 
