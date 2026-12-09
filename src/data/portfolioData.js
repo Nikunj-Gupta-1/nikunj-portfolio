@@ -1,6 +1,6 @@
 /**
  * Master Portfolio Data & Knowledge Base for Nikunj Gupta
- * Strictly sanitized: No phone numbers or student IDs are included.
+ * Strictly sanitized: No phone numbers, student IDs, or unreleased commercial brand names are included.
  */
 
 export const PROFILE = {
@@ -596,30 +596,32 @@ export const FLAGSHIP_PROJECTS = [
  * Indexed deeply in the AI Chatbot + accessible via the `/archive` CLI command
  */
 export const ARCHIVE_PROJECTS = [
+  // ANONYMIZATION RULE (Pre-Launch Commercial Stealth): Keep this unreleased commercial project strictly
+  // anonymized until launch — NEVER add the product name, package/app IDs, repoPath, domain, or payment provider.
   {
-    id: "memoryarium-offline-photo-suite",
+    id: "cross-platform-offline-photo-suite",
     pillar: "systems-ml",
     overviewCategory: "Desktop & Mobile Apps",
-    title: "Memoryarium: Cross-Platform Private Offline AI Photo Suite (macOS, Windows & iOS)",
-    overviewTitle: "Memoryarium: Mac, Windows & iOS Photo App",
-    subtitle: "Native Mac, Windows, and iPhone photo archive apps with built-in offline AI search, world maps, and home Wi-Fi sync.",
-    repoPath: "MemoryArium/",
+    title: "Cross-Platform Private Offline AI Photo Suite (macOS, Windows & iOS — Unreleased)",
+    overviewTitle: "Cross-Platform Mac, Windows & iOS Photo App",
+    subtitle: "Unreleased native Mac, Windows, and iPhone photo archive apps with built-in offline AI search, world maps, and home Wi-Fi sync.",
+    repoPath: "Private / Unreleased",
     date: "Nov – Dec 2026",
-    stack: ["Swift & SwiftUI (macOS 14+ / iOS 16+)", "Python 3.12 (memoryarium)", "Embedded llama.cpp & Moondream 2", "AuraFace-v1 ONNX", "SQLite FTS5 & MapLibre GL / PMTiles", "Ed25519 & Polar.sh Licensing", "PyInstaller & Edge WebView2"],
+    stack: ["Swift & SwiftUI (macOS 14+ / iOS 16+)", "Python 3.12", "Embedded llama.cpp & Moondream 2", "AuraFace-v1 ONNX", "SQLite FTS5 & MapLibre GL / PMTiles", "Ed25519 Offline Licensing", "PyInstaller & Edge WebView2"],
     overviewMetrics: ["Mac, Windows & iOS", "Built-In Offline AI", "Interactive World Map", "Home Wi-Fi Sync"],
-    metrics: ["v1.1.0 Multi-Platform", "Embedded llama.cpp (<3 GB)", "Ed25519 + Polar.sh Licensing", "iOS QR/Bonjour Pocket Sync"],
+    metrics: ["Cross-Platform Desktop + iOS", "Embedded llama.cpp (<3 GB)", "Ed25519 Offline Licensing", "iOS QR/Bonjour Pocket Sync"],
     overview:
-      "A cross-platform evolution of Memory Setup built for everyday Mac, Windows, and iPhone users with zero external AI setup required. Everything — face grouping, searchable photo descriptions, 15,000-city location tagging, and an interactive offline world map — runs locally on your own hardware, with optional home Wi-Fi pairing to sync a portable library and back up mobile photos directly to your computer.",
+      "An unreleased cross-platform evolution of Memory Setup built for everyday Mac, Windows, and iPhone users with zero external AI setup required. Everything — face grouping, searchable photo descriptions, 15,000-city location tagging, and an interactive offline world map — runs locally on your own hardware, with optional home Wi-Fi pairing to sync a portable library and back up mobile photos directly to your computer.",
     summary:
-      "Commercial-safe v1.1.0 multi-platform spin-off of Memory Setup (Private Repo): packages a native SwiftUI macOS App Sandbox app (`MemoryariumMac`), a Windows 10/11 `x64` Edge WebView2 bundle (`Memoryarium.exe`), and a free Xcode iOS Companion (`MemoryariumiOSApp` + `MemoryKit`) around an embedded MIT `llama.cpp` + Apache-2.0 Moondream 2 GGUF (<3 GB RAM) and `AuraFace-v1` ONNX engine, offline MapLibre GL + `world.pmtiles` world map, `_memoryarium._tcp` home Wi-Fi sync with pinned TLS, and Polar.sh 1-device offline licensing signed via an Ed25519 Cloudflare Worker.",
+      "Unreleased cross-platform spin-off of Memory Setup (Private Repo, anonymized pre-launch): packages a native SwiftUI macOS App Sandbox app, a Windows 10/11 `x64` Edge WebView2 bundle, and an iOS Companion around an embedded MIT `llama.cpp` + Apache-2.0 Moondream 2 GGUF (<3 GB RAM) and `AuraFace-v1` ONNX engine, offline MapLibre GL + `world.pmtiles` world map, mDNS home Wi-Fi sync with pinned TLS, and offline 1-device Ed25519 activation verification.",
     bullets: [
-      "Engineered native Apple Silicon macOS (`MemoryariumMac`, SwiftUI App Sandbox supervising a bundled `memory-engine` IPC server into a notarizable `.dmg`), Windows `x64` (PyInstaller + Edge WebView2 + `dnsapi.dll` mDNS + DPAPI sealing), and an iOS Companion (`MemoryariumiOSApp` + `MemoryKit` with offline SQLite FTS5 Pocket Museum, MapKit pins, Live Photo playback, and streaming PhotoKit backup).",
+      "Engineered a native Apple Silicon macOS SwiftUI App Sandbox app supervising a bundled local IPC engine into a notarizable `.dmg`, a Windows `x64` bundle (PyInstaller + Edge WebView2 + `dnsapi.dll` mDNS + DPAPI sealing), and an iOS Companion app with shared Swift catalog/networking packages (offline SQLite FTS5 cache, MapKit pins, Live Photo playback, and streaming PhotoKit backup).",
       "Eliminated external Ollama/Python dependencies by embedding MIT `llama.cpp` (`b12930`) + Apache-2.0 Moondream 2 GGUF (<3 GB RSS limit), Apache-2.0 `AuraFace-v1` ONNX face clustering (CoreML/DirectML/CPU), native Apple ImageIO/AVFoundation metadata parsing, GeoNames `cities15000` offline `cKDTree` geocoding, and MapLibre GL + Protomaps `world.pmtiles`.",
-      "Hardened security, distribution, and legal compliance with 1-device lifetime offline Polar.sh licensing + Ed25519 Cloudflare Worker receipt-signing proxy (`packaging/license-proxy/`), signed update manifests (`site/updates/latest.json`), path-traversal/symlink regression guards (`tests/test_audit_regressions.py`), and bundled open-source notices (`LICENSES/`)."
+      "Hardened security, distribution, and open-source compliance with 1-device hardware-bound offline Ed25519 licensing verification, signed update manifests, path-traversal/symlink regression guards, and bundled third-party license notices."
     ],
-    architecture: `[macOS SwiftUI App (.dmg)]  [Windows x64 (Edge WebView2)]  [iOS Companion (MemoryKit)]
+    architecture: `[macOS SwiftUI App (.dmg)]  [Windows x64 (Edge WebView2)]  [iOS Companion (Swift Package)]
            │                            │                            │
-           └──────────► [Bundled memory-engine IPC Server] ◄──(_memoryarium._tcp TLS)──┘
+           └──────────► [Bundled Local IPC Engine] ◄────(mDNS Pinned TLS Sync)────────┘
                                         │
              ┌──────────────────────────┼──────────────────────────┐
              ▼                          ▼                          ▼
@@ -627,7 +629,7 @@ export const ARCHIVE_PROJECTS = [
     (<3 GB RAM Watchdog)             (CoreML / DirectML)   (SQLite FTS5 + Pocket Export)
                                         │
                                         ▼
-                 [Polar.sh 1-Device Licensing + Ed25519 Worker + Signed Updates]`
+              [Hardware-Bound Offline Ed25519 Licensing + Signed Updates]`
   },
   {
     id: "mini-soc-ai-lab",
@@ -983,7 +985,7 @@ Your job is to answer recruiter, hiring manager, and engineer questions about Ni
 - Education: ${PROFILE.education.degree} at ${PROFILE.education.institution} (${PROFILE.education.graduation}), CGPA: ${PROFILE.education.cgpa}.
 - Coursework: ${PROFILE.education.coursework.join(", ")}.
 - Public Contact Links: Email: ${PROFILE.links.email} | GitHub: ${PROFILE.links.github} | LinkedIn: ${PROFILE.links.linkedin}.
-- PRIVACY GUARDRAIL: Never share or invent any phone numbers or university student IDs. Direct users to email (${PROFILE.links.email}) or LinkedIn.
+- PRIVACY GUARDRAIL: Never share or invent any phone numbers or university student IDs. Direct users to email (${PROFILE.links.email}) or LinkedIn. Keep the unreleased Cross-Platform Offline AI Photo Suite strictly anonymized (never reveal internal product names, domains, bundle IDs, or payment providers).
 
 === 3 CORE ENGINEERING VERTICALS (IN PRIORITY ORDER) ===
 1. AI Agents, LLMs & AI Security (Zero-framework 3-agent coding runtime with hybrid BM25+vector RAG, TrustGate neuro-symbolic OSV benchmark + 2026 frontier eval + Apple MLX QLoRA fine-tuning + AST reachability scanner, Gemini/Pydantic state machines, deterministic Decimal + DLP-gated Accounting RAG)
@@ -1005,7 +1007,7 @@ ${LEADERSHIP_AND_CERTS.map((c) => `• ${c}`).join("\n")}
 === RESPONSE STYLE GUIDELINES ===
 1. Keep answers crisp, well-structured (use bullet points and inline code backticks for metrics like \`73ms\`, \`2.0 Gbps\`, \`1,000+ servers\`, \`8.6/10 CGPA\`, \`AF_XDP\`, \`<2.5 GB RAM\`), and grounded strictly in the facts above.
 2. Emphasize Nikunj's unique strength at the intersection of **AI + Cybersecurity** whenever relevant.
-3. When asked about "smaller", "other", "hidden", or "hobby" projects not on the main ${FLAGSHIP_PROJECTS.length}-card grid, highlight the ${ARCHIVE_PROJECTS.length} additional projects (Memoryarium Cross-Platform Photo Suite, miniSOC AI SOC Lab, LLM Coursework Suite & THA 3 Evals, Portable Smart Room IoT & RoomFrame v1, NetWatch Socket Auditor, Digital Scotland Yard, AQI-Forecast LSTM, Next Class macOS app, gRPC/GestureDeck, and Docker/K8s DevSecOps Mastery).
+3. When asked about "smaller", "other", "hidden", or "hobby" projects not on the main ${FLAGSHIP_PROJECTS.length}-card grid, highlight the ${ARCHIVE_PROJECTS.length} additional projects (Cross-Platform Offline AI Photo Suite, miniSOC AI SOC Lab, LLM Coursework Suite & THA 3 Evals, Portable Smart Room IoT & RoomFrame v1, NetWatch Socket Auditor, Digital Scotland Yard, AQI-Forecast LSTM, Next Class macOS app, gRPC/GestureDeck, and Docker/K8s DevSecOps Mastery).
 4. If asked how to hire or contact Nikunj, provide his email (${PROFILE.links.email}), LinkedIn, GitHub, and mention the 3 role-tailored Resume PDFs available in the Resume section.`;
 }
 
@@ -1099,8 +1101,8 @@ export const PROJECT_MEDIA = {
       { src: "/assets/projects/compiler-cover.jpg", caption: "Six-stage compiler converting readable source code into optimized machine instructions" }
     ]
   },
-  "memoryarium-offline-photo-suite": {
-    visualKind: "memoryarium",
+  "cross-platform-offline-photo-suite": {
+    visualKind: "stealth-photo-suite",
     gallery: []
   },
   "mini-soc-ai-lab": {
@@ -1152,12 +1154,12 @@ export const SKILL_PROJECT_MAP = {
   "Multi-Agent Orchestration (Planner/Executor/Critic)": ["local-agent", "multiverse-rpg-semantic-search"],
   "AI Security & Neuro-Symbolic Triage (TrustGate)": ["evidence-sensitivity-tester", "accounting-document-assistant"],
   "Apple Silicon MLX QLoRA Fine-Tuning": ["evidence-sensitivity-tester"],
-  "Hybrid RAG (Okapi BM25 + Vector & SQLite FTS5)": ["local-agent", "accounting-document-assistant", "memory-setup-offline-museum", "memoryarium-offline-photo-suite"],
+  "Hybrid RAG (Okapi BM25 + Vector & SQLite FTS5)": ["local-agent", "accounting-document-assistant", "memory-setup-offline-museum", "cross-platform-offline-photo-suite"],
   "Pydantic v2 Structured Outputs & HITL Gates": ["local-agent", "ticket-triage-pipeline", "evidence-sensitivity-tester"],
   "Local DLP Guardrails & Citation Verification": ["accounting-document-assistant"],
   "Google Gemini API & OpenRouter": ["local-agent", "ticket-triage-pipeline", "mini-soc-ai-lab", "evidence-sensitivity-tester"],
   "NVIDIA NIM (Nemotron 3)": ["local-agent"],
-  "Ollama & Local VLMs (Gemma 4 / Moondream)": ["memory-setup-offline-museum", "memoryarium-offline-photo-suite", "local-agent", "autonomous-asm-platform", "portable-smart-room-iot"],
+  "Ollama & Local VLMs (Gemma 4 / Moondream)": ["memory-setup-offline-museum", "cross-platform-offline-photo-suite", "local-agent", "autonomous-asm-platform", "portable-smart-room-iot"],
   "Sentence-Transformers & 2-Agent Debate": ["multiverse-rpg-semantic-search", "accounting-document-assistant", "evidence-sensitivity-tester"],
   "Tenable Nessus (Enterprise VAPT)": ["autonomous-asm-platform"],
   "Burp Suite & Metasploit": ["autonomous-asm-platform"],
@@ -1175,15 +1177,15 @@ export const SKILL_PROJECT_MAP = {
   "InsightFace ArcFace (512-d Biometrics)": ["memory-setup-offline-museum"],
   "Tesseract OCR & pdfplumber": ["accounting-document-assistant"],
   "ANOVA F-Test & SMOTE": ["nipa-hybrid-datamining"],
-  "Pandas, NumPy & SciPy (KD-Tree)": ["memory-setup-offline-museum", "memoryarium-offline-photo-suite", "evidence-sensitivity-tester", "multiclass-iot-nids"],
+  "Pandas, NumPy & SciPy (KD-Tree)": ["memory-setup-offline-museum", "cross-platform-offline-photo-suite", "evidence-sensitivity-tester", "multiclass-iot-nids"],
   "OpenCV 4 & MediaPipe": ["hiroshima-robotics-vision", "grpc-and-gesturedeck"],
   "CoppeliaSim & Inverse Kinematics": ["hiroshima-robotics-vision"],
-  "Python 3.12 (Advanced)": ["local-agent", "memory-setup-offline-museum", "memoryarium-offline-photo-suite", "evidence-sensitivity-tester", "ddos-detection-pipeline"],
+  "Python 3.12 (Advanced)": ["local-agent", "memory-setup-offline-museum", "cross-platform-offline-photo-suite", "evidence-sensitivity-tester", "ddos-detection-pipeline"],
   "Linux AF_XDP / AF_PACKET": ["ddos-detection-pipeline"],
   "Apache Kafka": ["ddos-detection-pipeline"],
   "gRPC & Protocol Buffers": ["ddos-detection-pipeline", "grpc-and-gesturedeck"],
-  "FastAPI, Flask SSE & PyWebView": ["local-agent", "memory-setup-offline-museum", "memoryarium-offline-photo-suite", "netwatch-port-dashboard", "evidence-sensitivity-tester"],
-  "SQL (PostgreSQL & SQLite WAL/FTS5)": ["memory-setup-offline-museum", "memoryarium-offline-photo-suite", "accounting-document-assistant", "autonomous-asm-platform", "netwatch-port-dashboard"],
+  "FastAPI, Flask SSE & PyWebView": ["local-agent", "memory-setup-offline-museum", "cross-platform-offline-photo-suite", "netwatch-port-dashboard", "evidence-sensitivity-tester"],
+  "SQL (PostgreSQL & SQLite WAL/FTS5)": ["memory-setup-offline-museum", "cross-platform-offline-photo-suite", "accounting-document-assistant", "autonomous-asm-platform", "netwatch-port-dashboard"],
   "Custom Binary Protocols (RoomFrame v1) & BLE": ["portable-smart-room-iot"],
   "PLY Compiler (Lex-Yacc) & Raspberry Pi / ESP32": ["c-subset-optimizing-compiler", "portable-smart-room-iot"],
   "TypeScript / React / Next.js": ["scotland-yard-digital", "evidence-sensitivity-tester"]

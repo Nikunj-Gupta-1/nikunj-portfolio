@@ -31,7 +31,7 @@ An animated, visual-first **Terminal / Command-Center Engineering Portfolio** an
 
 ## 🤖 Floating AI Command Agent (`nikunj-agent v2.7`)
 
-Accessible globally via the floating pill or `⌘K`, **`nikunj-agent`** answers technical and recruiter questions across **all 22 engineering projects** (**12 Flagship Systems** + **10 Archive & Hobby Projects**: *Memoryarium Cross-Platform Photo Suite*, *miniSOC AI SOC Lab*, *LLM Coursework Suite & THA 3 Evals*, *Portable Smart Room IoT & RoomFrame v1*, *NetWatch Socket Security Auditor*, *Digital Scotland Yard*, *AQI-Forecast LSTM*, *Next Class macOS Status Bar App*, *gRPC / GestureDeck*, and *Docker & Kubernetes DevSecOps Mastery*).
+Accessible globally via the floating pill or `⌘K`, **`nikunj-agent`** answers technical and recruiter questions across **all 22 engineering projects** (**12 Flagship Systems** + **10 Archive & Hobby Projects**: *Cross-Platform Offline AI Photo Suite (Unreleased)*, *miniSOC AI SOC Lab*, *LLM Coursework Suite & THA 3 Evals*, *Portable Smart Room IoT & RoomFrame v1*, *NetWatch Socket Security Auditor*, *Digital Scotland Yard*, *AQI-Forecast LSTM*, *Next Class macOS Status Bar App*, *gRPC / GestureDeck*, and *Docker & Kubernetes DevSecOps Mastery*).
 
 ### 3-Tier Serverless OpenRouter + Local RAG Cascade (`/api/chat`)
 

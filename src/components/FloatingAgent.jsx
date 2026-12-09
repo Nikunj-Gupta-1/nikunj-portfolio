@@ -38,7 +38,7 @@ const INITIAL_GREETING = {
   provider: "system-ready",
   content: [
     "### Welcome to `nikunj-agent v2.7` (Floating Command AI)",
-    "Connected to Nikunj Gupta's complete **22-project** knowledge base (`12` Flagships including `local-agent`, `TrustGate`, `Memory Setup`, `Accounting RAG` + `10` Archive builds including `Memoryarium`, `miniSOC`, and `RoomFrame v1`), plus **Jio Platforms**, **Leo Technosoft**, and **Hiroshima University**.",
+    "Connected to Nikunj Gupta's complete **22-project** knowledge base (`12` Flagships including `local-agent`, `TrustGate`, `Memory Setup`, `Accounting RAG` + `10` Archive builds including `Cross-Platform Photo Suite`, `miniSOC`, and `RoomFrame v1`), plus **Jio Platforms**, **Leo Technosoft**, and **Hiroshima University**.",
     "",
     "- Type a question, click a **Quick Prompt**, search any project name to jump straight to its modal, or run `/archive` / `/help`."
   ].join("\n")

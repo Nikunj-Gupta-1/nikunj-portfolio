@@ -30,17 +30,17 @@ export default function ProjectVisualBanner({ project, className = "h-48 sm:h-52
 }
 
 function VectorProjectGraphic({ kind }) {
-  if (kind === "memoryarium") {
+  if (kind === "stealth-photo-suite") {
     return (
       <svg viewBox="0 0 640 360" className="h-full w-full transition-transform duration-500 group-hover:scale-105">
         <defs>
-          <radialGradient id="memGlow" cx="50%" cy="50%" r="60%">
+          <radialGradient id="photoSuiteGlow" cx="50%" cy="50%" r="60%">
             <stop offset="0%" stopColor="#10b981" stopOpacity="0.18" />
             <stop offset="100%" stopColor="#05080f" stopOpacity="0" />
           </radialGradient>
         </defs>
         <rect width="640" height="360" fill="#060a10" />
-        <rect width="640" height="360" fill="url(#memGlow)" />
+        <rect width="640" height="360" fill="url(#photoSuiteGlow)" />
         <g stroke="#1e2d44" strokeWidth="1" opacity="0.5">
           {[60, 120, 180, 240, 300].map((y) => (
             <line key={y} x1="0" y1={y} x2="640" y2={y} />

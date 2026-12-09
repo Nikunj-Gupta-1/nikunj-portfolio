@@ -6,6 +6,8 @@ import {
   FLAGSHIP_PROJECTS,
   ARCHIVE_PROJECTS,
   RESUME_TRACKS,
+  PROJECT_MEDIA,
+  SKILL_PROJECT_MAP,
   buildAgentSystemPrompt
 } from "../src/data/portfolioData.js";
 import { generateLocalAgentResponse } from "../src/utils/localAgentFallback.js";
@@ -35,14 +37,22 @@ test("Portfolio data has 3 equal pillars, 12 flagship projects (4 per pillar), a
   }
 });
 
-test("Privacy Guardrail: No phone numbers, student ID, personal paths, or private metrics exist in portfolioData or System Prompt", () => {
+test("Privacy Guardrail: No phone numbers, student ID, personal paths, private metrics, or stealth brand tokens exist in portfolioData, fallback, or System Prompt", () => {
   const sysPrompt = buildAgentSystemPrompt();
   const serializedPublic = JSON.stringify({
     PROFILE,
     FLAGSHIP_PROJECTS,
     ARCHIVE_PROJECTS,
-    RESUME_TRACKS
+    RESUME_TRACKS,
+    PROJECT_MEDIA,
+    SKILL_PROJECT_MAP
   });
+  const fallbackSamples = [
+    generateLocalAgentResponse("/help"),
+    generateLocalAgentResponse("/archive"),
+    generateLocalAgentResponse("Tell me about the Cross-Platform Photo Suite"),
+    generateLocalAgentResponse("Summarize Nikunj's projects")
+  ].join("\n");
   const forbiddenTokens = [
     "2023A7PS0229U",
     "814 8234",
@@ -52,25 +62,39 @@ test("Privacy Guardrail: No phone numbers, student ID, personal paths, or privat
     "10,146",
     "67,390",
     "32,424",
-    "nootch-oc"
+    "nootch-oc",
+    "memoryarium",
+    "memorykit",
+    "polar.sh",
+    "memoryarium.app",
+    "_memoryarium._tcp"
   ];
+  const lowerPrompt = sysPrompt.toLowerCase();
+  const lowerPublic = serializedPublic.toLowerCase();
+  const lowerFallback = fallbackSamples.toLowerCase();
   for (const token of forbiddenTokens) {
+    const needle = token.toLowerCase();
     assert.equal(
-      sysPrompt.includes(token),
+      lowerPrompt.includes(needle),
       false,
-      `System prompt must not contain sensitive token: ${token}`
+      `System prompt must not contain sensitive/stealth token: ${token}`
     );
     assert.equal(
-      serializedPublic.includes(token),
+      lowerPublic.includes(needle),
       false,
-      `Public portfolio data must not contain sensitive token: ${token}`
+      `Public portfolio data must not contain sensitive/stealth token: ${token}`
+    );
+    assert.equal(
+      lowerFallback.includes(needle),
+      false,
+      `Fallback agent responses must not contain sensitive/stealth token: ${token}`
     );
   }
 });
 
 test("Local Agent Fallback answers queries on Flagship, Hidden/Archive Projects, Internships, and Privacy", () => {
   const archiveReply = generateLocalAgentResponse("What are the smaller or hobby projects not on the main grid?");
-  assert.match(archiveReply, /Memoryarium/);
+  assert.match(archiveReply, /Cross-Platform Private Offline AI Photo Suite/);
   assert.match(archiveReply, /miniSOC/);
   assert.match(archiveReply, /Digital Scotland Yard/);
   assert.match(archiveReply, /Multiverse RPG/);
@@ -101,18 +125,18 @@ test("Local Agent Fallback answers queries on Flagship, Hidden/Archive Projects,
   assert.doesNotMatch(privacyReply, /814 8234/);
 });
 
-test("Local Agent Fallback answers queries on Memory Setup, Memoryarium, and Accounting Document Assistant", () => {
+test("Local Agent Fallback answers queries on Memory Setup, Cross-Platform Photo Suite, and Accounting Document Assistant", () => {
   const memoryReply = generateLocalAgentResponse("Tell me about Memory Setup");
   assert.match(memoryReply, /Offline Museum/);
   assert.match(memoryReply, /ArcFace/);
   assert.match(memoryReply, /2\.5 GB/);
   assert.match(memoryReply, /HTTP 206/);
 
-  const memoryariumReply = generateLocalAgentResponse("Tell me about Memoryarium");
-  assert.match(memoryariumReply, /SwiftUI/);
-  assert.match(memoryariumReply, /AuraFace-v1/);
-  assert.match(memoryariumReply, /llama\.cpp/);
-  assert.match(memoryariumReply, /Polar\.sh/);
+  const photoSuiteReply = generateLocalAgentResponse("Tell me about the Cross-Platform Photo Suite");
+  assert.match(photoSuiteReply, /SwiftUI/);
+  assert.match(photoSuiteReply, /AuraFace-v1/);
+  assert.match(photoSuiteReply, /llama\.cpp/);
+  assert.match(photoSuiteReply, /Ed25519/);
 
   const accountingReply = generateLocalAgentResponse("How does the accounting document assistant prevent hallucinations?");
   assert.match(accountingReply, /Decimal/);
@@ -128,7 +152,7 @@ test("Project repository links point to Nikunj-Gupta-1 GitHub repos and omit pri
     assert.match(project.repoUrl, /^https:\/\/github\.com\/Nikunj-Gupta-1\/[A-Za-z0-9_.-]+$/);
   }
   const byId = Object.fromEntries(all.map((p) => [p.id, p]));
-  assert.equal(byId["memoryarium-offline-photo-suite"].repoUrl, undefined);
+  assert.equal(byId["cross-platform-offline-photo-suite"].repoUrl, undefined);
   assert.equal(byId["portable-smart-room-iot"].repoUrl, undefined);
   assert.equal(byId["multiverse-rpg-semantic-search"].repoUrl, undefined);
   assert.equal(byId["hiroshima-robotics-vision"].repoUrl, undefined);
