@@ -38,7 +38,7 @@ const INITIAL_GREETING = {
   provider: "system-ready",
   content: [
     "### Welcome to `nikunj-agent v2.7` (Floating Command AI)",
-    "Connected to Nikunj Gupta's complete **22-project** knowledge base (`12` Flagships including `local-agent`, `TrustGate`, `Memory Setup`, `Accounting RAG` + `10` Archive builds including `Cross-Platform Photo Suite`, `miniSOC`, and `RoomFrame v1`), plus **Jio Platforms**, **Leo Technosoft**, and **Hiroshima University**.",
+    "Connected to Nikunj Gupta's complete **23-project** knowledge base (`12` Flagships including `local-agent`, `TrustGate`, `Memory Setup`, `Accounting RAG` + `11` Archive builds including `Local-Agent-Rs`, `Cross-Platform Photo Suite`, `miniSOC`, and `RoomFrame v1`), plus **Jio Platforms**, **Leo Technosoft**, and **Hiroshima University**.",
     "",
     "- Type a question, click a **Quick Prompt**, search any project name to jump straight to its modal, or run `/archive` / `/help`."
   ].join("\n")
@@ -264,7 +264,7 @@ export default function FloatingAgent({
                   </div>
                   <Sparkles className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
                   <span className="truncate font-semibold text-[#e6edf7]">
-                    nikunj-agent v2.7 — 22-Project Knowledge Base
+                    nikunj-agent v2.7 — 23-Project Knowledge Base
                   </span>
                 </div>
 

@@ -25,10 +25,10 @@ import { handler as netlifyChatHandler } from "../netlify/functions/chat.mjs";
 import { onRequestPost as cloudflareChatHandler } from "../functions/api/chat.js";
 import { renderMarkdown } from "../src/utils/markdown.js";
 
-test("Portfolio data has 3 equal pillars, 12 flagship projects (4 per pillar), and 10 archive projects", () => {
+test("Portfolio data has 3 equal pillars, 12 flagship projects (4 per pillar), and 11 archive projects", () => {
   assert.equal(PILLARS.length, 3);
   assert.equal(FLAGSHIP_PROJECTS.length, 12);
-  assert.equal(ARCHIVE_PROJECTS.length, 10);
+  assert.equal(ARCHIVE_PROJECTS.length, 11);
   assert.equal(RESUME_TRACKS.length, 3);
 
   for (const pillar of PILLARS) {
@@ -94,6 +94,7 @@ test("Privacy Guardrail: No phone numbers, student ID, personal paths, private m
 
 test("Local Agent Fallback answers queries on Flagship, Hidden/Archive Projects, Internships, and Privacy", () => {
   const archiveReply = generateLocalAgentResponse("What are the smaller or hobby projects not on the main grid?");
+  assert.match(archiveReply, /Local-Agent-Rs/);
   assert.match(archiveReply, /Cross-Platform Private Offline AI Photo Suite/);
   assert.match(archiveReply, /miniSOC/);
   assert.match(archiveReply, /Digital Scotland Yard/);
@@ -110,6 +111,12 @@ test("Local Agent Fallback answers queries on Flagship, Hidden/Archive Projects,
   const trustGateReply = generateLocalAgentResponse("Tell me about TrustGate MLX QLoRA and AST reachability");
   assert.match(trustGateReply, /TrustGate-3B-LoRA/);
   assert.match(trustGateReply, /0\.0%/);
+
+  const localAgentRsReply = generateLocalAgentResponse("Tell me about Local-Agent-Rs");
+  assert.match(localAgentRsReply, /Rust/);
+  assert.match(localAgentRsReply, /axum/);
+  assert.match(localAgentRsReply, /40\/40/);
+  assert.match(localAgentRsReply, /MIT/);
 
   const localAgentReply = generateLocalAgentResponse("Tell me about local-agent and Magnitude context modes");
   assert.match(localAgentReply, /Magnitude/);
@@ -158,6 +165,7 @@ test("Project repository links point to Nikunj-Gupta-1 GitHub repos and omit pri
     assert.match(project.repoUrl, /^https:\/\/github\.com\/Nikunj-Gupta-1\/[A-Za-z0-9_.-]+$/);
   }
   const byId = Object.fromEntries(all.map((p) => [p.id, p]));
+  assert.match(byId["local-agent-rs"].repoUrl, /\/Local-Agent-Rs$/);
   assert.equal(byId["cross-platform-offline-photo-suite"].repoUrl, undefined);
   assert.equal(byId["portable-smart-room-iot"].repoUrl, undefined);
   assert.equal(byId["multiverse-rpg-semantic-search"].repoUrl, undefined);

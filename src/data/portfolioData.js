@@ -593,10 +593,44 @@ export const FLAGSHIP_PROJECTS = [
 ];
 
 /**
- * 10 Additional Specialized, Coursework & Hobby Projects
+ * 11 Additional Specialized, Coursework & Hobby Projects
  * Indexed deeply in the AI Chatbot + accessible via the `/archive` CLI command
  */
 export const ARCHIVE_PROJECTS = [
+  {
+    id: "local-agent-rs",
+    pillar: "ai-data",
+    overviewCategory: "AI Software",
+    title: "Local-Agent-Rs: Rust Multi-Agent Platform & Remote Web/Mobile Workspace",
+    overviewTitle: "Local-Agent-Rs: Remote Rust AI Workspace",
+    subtitle: "A fast Rust and React rewrite of my local coding assistant that lets you control AI tasks from your desktop or phone.",
+    repoPath: "Local-Agent-Rs/",
+    repoUrl: "https://github.com/Nikunj-Gupta-1/Local-Agent-Rs",
+    date: "Dec 2026",
+    stack: ["Rust (edition 2024)", "axum & Tokio (HTTP / UTF-8 SSE)", "React 19, Vite 8 & TypeScript 7", "Tailwind CSS v4 (PWA)", "SQLite FTS5 + Vector RAG", "Tailscale & Windows/macOS/Linux"],
+    overviewMetrics: ["Desktop & Phone Ready", "Fast Rust Backend", "Approval Before Action", "Open-Source (MIT)"],
+    metrics: ["Stages 1–6 Complete (MIT)", "40/40 Cargo Tests · 0 Warn", "Zero UTF-8 Mojibake", "401 µs Cancel · 108.9 tok/s"],
+    overview:
+      "An AI-assisted Rust and React port of my Python coding assistant that turns a home Windows PC (or on-demand Mac/Linux machine) into a private AI workspace you can use from a laptop or phone. Supports five AI providers, shows exact before-and-after file changes before edits run, saves chat history and project notes locally, and streams responses cleanly without text glitches.",
+    summary:
+      "Public MIT AI-assisted Rust (`edition = \"2024\"`) + React 19/Vite 8/TypeScript 7/Tailwind v4 PWA port of `local-agent`: ships a 3-crate Cargo workspace (`local-agent-core`, `local-agent-cli`, dual-mode `axum` HTTP/UTF-8-SSE `local-agent-daemon` + windowless Windows 11 `local-agent-service.exe`), Tailscale remote access with offline QR pairing and firewall LAN isolation, 5 streaming providers (Magnitude, LM Studio/OpenAI-compatible, Ollama, OpenRouter, Gemini), 13 workspace-guarded tools (`F1`–`F6`), SQLite FTS5 + vector RAG, and non-deadlocking HITL approvals.",
+    bullets: [
+      "Eliminated Python streaming encoding glitches via an incremental byte-level `Utf8LineBuffer` decoder, explicit `text/event-stream; charset=utf-8` SSE framing, and strict `TextDecoder(\"utf-8\")` parsing across 5 streaming providers, plus non-deadlocking `HitlGate` (`oneshot` + `tokio::select!` cancelling mid-stream runs in `401.3µs`).",
+      "Built a dual-mode `axum` host (`--serve` persistent Windows 11 background service + `--port 0` sidecar handshake + macOS foreground Terminal Option 2A scripts) with Bearer + `HttpOnly` session-cookie auth, offline Tailscale QR pairing, LAN `Public`/Tailscale `Private` firewall isolation, and 13 guarded tools (`search_in_files`, `write_file`, visual `DiffPreview`, remote folder browser).",
+      "Shipped a responsive desktop 3-pane & mobile `100dvh` installable PWA (`web/`: React 19, Vite 8, TypeScript 7, Tailwind CSS v4, KaTeX, `highlight.js`), SQLite `SessionStore` + FTS5/vector RAG, live `tok/s` & TTFT telemetry (`422ms` TTFT / `108.9 tok/s` live E2E), `0` `clippy -D warnings`, and `40/40` passing Cargo tests (MIT License)."
+    ],
+    architecture: `[Desktop 3-Pane / Mobile PWA (React 19 + TS 7)]   [Terminal CLI (local-agent-cli)]
+             │ (Strict UTF-8 SSE + Cookie/Bearer)            │
+             └───────────────► [axum local-agent-daemon / service.exe] ◄──(Tailscale QR)──┘
+                                           │
+             ┌─────────────────────────────┼─────────────────────────────┐
+             ▼                             ▼                             ▼
+[3-Agent Engine + HitlGate]   [13 Guarded Tools (F1–F6)]   [SQLite FTS5 + Vector RAG]
+(401 µs Cancel · DiffPreview)  (search, write, edit, tree)  (SessionStore + KB Seed)
+                                           │
+                                           ▼
+        [5 Providers: Magnitude | LM Studio | Ollama | OpenRouter | Gemini]`
+  },
   // ANONYMIZATION RULE (Pre-Launch Commercial Stealth): Keep this unreleased commercial project strictly
   // anonymized until launch — NEVER add the product name, package/app IDs, repoPath, domain, or payment provider.
   {
@@ -1008,7 +1042,7 @@ ${LEADERSHIP_AND_CERTS.map((c) => `• ${c}`).join("\n")}
 === RESPONSE STYLE GUIDELINES ===
 1. Keep answers crisp, well-structured (use bullet points and inline code backticks for metrics like \`73ms\`, \`2.0 Gbps\`, \`1,000+ servers\`, \`8.6/10 CGPA\`, \`AF_XDP\`, \`<2.5 GB RAM\`), and grounded strictly in the facts above.
 2. Emphasize Nikunj's unique strength at the intersection of **AI + Cybersecurity** whenever relevant.
-3. When asked about "smaller", "other", "hidden", or "hobby" projects not on the main ${FLAGSHIP_PROJECTS.length}-card grid, highlight the ${ARCHIVE_PROJECTS.length} additional projects (Cross-Platform Offline AI Photo Suite, miniSOC AI SOC Lab, LLM Coursework Suite & THA 3 Evals, Portable Smart Room IoT & RoomFrame v1, NetWatch Socket Auditor, Digital Scotland Yard, AQI-Forecast LSTM, Next Class macOS app, gRPC/GestureDeck, and Docker/K8s DevSecOps Mastery).
+3. When asked about "smaller", "other", "hidden", or "hobby" projects not on the main ${FLAGSHIP_PROJECTS.length}-card grid, highlight the ${ARCHIVE_PROJECTS.length} additional projects (Local-Agent-Rs Rust & React PWA Port, Cross-Platform Offline AI Photo Suite, miniSOC AI SOC Lab, LLM Coursework Suite & THA 3 Evals, Portable Smart Room IoT & RoomFrame v1, NetWatch Socket Auditor, Digital Scotland Yard, AQI-Forecast LSTM, Next Class macOS app, gRPC/GestureDeck, and Docker/K8s DevSecOps Mastery).
 4. If asked how to hire or contact Nikunj, provide his email (${PROFILE.links.email}), LinkedIn, GitHub, and mention the 3 role-tailored Resume PDFs available in the Resume section.`;
 }
 
@@ -1102,6 +1136,10 @@ export const PROJECT_MEDIA = {
       { src: "/assets/projects/compiler-cover.jpg", caption: "Six-stage compiler converting readable source code into optimized machine instructions" }
     ]
   },
+  "local-agent-rs": {
+    visualKind: "local-agent-rs",
+    gallery: []
+  },
   "cross-platform-offline-photo-suite": {
     visualKind: "stealth-photo-suite",
     gallery: []
@@ -1152,15 +1190,15 @@ export const PROJECT_MEDIA = {
 };
 
 export const SKILL_PROJECT_MAP = {
-  "Multi-Agent Orchestration (Planner/Executor/Critic)": ["local-agent", "multiverse-rpg-semantic-search"],
+  "Multi-Agent Orchestration (Planner/Executor/Critic)": ["local-agent", "local-agent-rs", "multiverse-rpg-semantic-search"],
   "AI Security & Neuro-Symbolic Triage (TrustGate)": ["evidence-sensitivity-tester", "accounting-document-assistant"],
   "Apple Silicon MLX QLoRA Fine-Tuning": ["evidence-sensitivity-tester"],
-  "Hybrid RAG (Okapi BM25 + Vector & SQLite FTS5)": ["local-agent", "accounting-document-assistant", "memory-setup-offline-museum", "cross-platform-offline-photo-suite"],
+  "Hybrid RAG (Okapi BM25 + Vector & SQLite FTS5)": ["local-agent", "local-agent-rs", "accounting-document-assistant", "memory-setup-offline-museum", "cross-platform-offline-photo-suite"],
   "Pydantic v2 Structured Outputs & HITL Gates": ["local-agent", "ticket-triage-pipeline", "evidence-sensitivity-tester"],
   "Local DLP Guardrails & Citation Verification": ["accounting-document-assistant"],
-  "Google Gemini API & OpenRouter": ["local-agent", "ticket-triage-pipeline", "mini-soc-ai-lab", "evidence-sensitivity-tester"],
-  "Magnitude & OpenAI-Compatible APIs": ["local-agent"],
-  "Ollama & Local VLMs (Gemma 4 / Moondream)": ["memory-setup-offline-museum", "cross-platform-offline-photo-suite", "local-agent", "autonomous-asm-platform", "portable-smart-room-iot"],
+  "Google Gemini API & OpenRouter": ["local-agent", "local-agent-rs", "ticket-triage-pipeline", "mini-soc-ai-lab", "evidence-sensitivity-tester"],
+  "Magnitude & OpenAI-Compatible APIs": ["local-agent", "local-agent-rs"],
+  "Ollama & Local VLMs (Gemma 4 / Moondream)": ["memory-setup-offline-museum", "cross-platform-offline-photo-suite", "local-agent", "local-agent-rs", "autonomous-asm-platform", "portable-smart-room-iot"],
   "Sentence-Transformers & 2-Agent Debate": ["multiverse-rpg-semantic-search", "accounting-document-assistant", "evidence-sensitivity-tester"],
   "Tenable Nessus (Enterprise VAPT)": ["autonomous-asm-platform"],
   "Burp Suite & Metasploit": ["autonomous-asm-platform"],
@@ -1186,9 +1224,9 @@ export const SKILL_PROJECT_MAP = {
   "Apache Kafka": ["ddos-detection-pipeline"],
   "gRPC & Protocol Buffers": ["ddos-detection-pipeline", "grpc-and-gesturedeck"],
   "FastAPI, CustomTkinter & PyWebView": ["local-agent", "memory-setup-offline-museum", "cross-platform-offline-photo-suite", "netwatch-port-dashboard", "evidence-sensitivity-tester"],
-  "SQL (PostgreSQL & SQLite WAL/FTS5)": ["memory-setup-offline-museum", "cross-platform-offline-photo-suite", "accounting-document-assistant", "autonomous-asm-platform", "netwatch-port-dashboard"],
+  "SQL (PostgreSQL & SQLite WAL/FTS5)": ["memory-setup-offline-museum", "cross-platform-offline-photo-suite", "local-agent-rs", "accounting-document-assistant", "autonomous-asm-platform", "netwatch-port-dashboard"],
   "Custom Binary Protocols (RoomFrame v1) & BLE": ["portable-smart-room-iot"],
   "PLY Compiler (Lex-Yacc) & Raspberry Pi / ESP32": ["c-subset-optimizing-compiler", "portable-smart-room-iot"],
-  "TypeScript / React / Next.js": ["scotland-yard-digital", "evidence-sensitivity-tester"]
+  "TypeScript / React / Next.js": ["local-agent-rs", "scotland-yard-digital", "evidence-sensitivity-tester"]
 };
 

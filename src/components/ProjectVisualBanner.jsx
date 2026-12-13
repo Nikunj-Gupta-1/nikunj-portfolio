@@ -30,6 +30,51 @@ export default function ProjectVisualBanner({ project, className = "h-48 sm:h-52
 }
 
 function VectorProjectGraphic({ kind }) {
+  if (kind === "local-agent-rs") {
+    return (
+      <svg viewBox="0 0 640 360" className="h-full w-full transition-transform duration-500 group-hover:scale-105">
+        <defs>
+          <radialGradient id="rustAgentGlow" cx="50%" cy="50%" r="60%">
+            <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#05080f" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="640" height="360" fill="#060a10" />
+        <rect width="640" height="360" fill="url(#rustAgentGlow)" />
+        <g stroke="#1e2d44" strokeWidth="1" opacity="0.5">
+          {[60, 120, 180, 240, 300].map((y) => (
+            <line key={y} x1="0" y1={y} x2="640" y2={y} />
+          ))}
+          {[120, 240, 360, 480].map((x) => (
+            <line key={x} x1={x} y1="0" x2={x} y2="360" />
+          ))}
+        </g>
+        {/* Rust Daemon Core */}
+        <rect x="64" y="88" width="212" height="184" rx="14" fill="#0b111c" stroke="#f59e0b" strokeWidth="2" />
+        <text x="170" y="130" textAnchor="middle" fill="#fbbf24" fontSize="13" fontFamily="JetBrains Mono" fontWeight="700">RUST DAEMON</text>
+        <text x="170" y="154" textAnchor="middle" fill="#9bb0cc" fontSize="11" fontFamily="JetBrains Mono">axum + UTF-8 SSE</text>
+        <rect x="92" y="176" width="156" height="26" rx="6" fill="#f59e0b" fillOpacity="0.14" stroke="#f59e0b" strokeOpacity="0.5" />
+        <text x="170" y="193" textAnchor="middle" fill="#fcd34d" fontSize="10" fontFamily="JetBrains Mono">13 Guarded Tools</text>
+        <rect x="92" y="214" width="156" height="26" rx="6" fill="#10b981" fillOpacity="0.12" stroke="#10b981" strokeOpacity="0.45" />
+        <text x="170" y="231" textAnchor="middle" fill="#6ee7b7" fontSize="10" fontFamily="JetBrains Mono">SQLite FTS5 + RAG</text>
+
+        {/* Tailscale Encrypted Link */}
+        <path d="M 280 180 L 396 180" stroke="#22d3ee" strokeWidth="2.5" strokeDasharray="6 6" />
+        <circle cx="338" cy="180" r="20" fill="#0b111c" stroke="#22d3ee" strokeWidth="1.8" />
+        <text x="338" y="184" textAnchor="middle" fill="#22d3ee" fontSize="9.5" fontFamily="JetBrains Mono" fontWeight="700">SSE</text>
+
+        {/* Desktop & Mobile PWA */}
+        <rect x="404" y="96" width="172" height="168" rx="18" fill="#0b111c" stroke="#22d3ee" strokeWidth="2" />
+        <text x="490" y="140" textAnchor="middle" fill="#22d3ee" fontSize="13" fontFamily="JetBrains Mono" fontWeight="700">REACT 19 PWA</text>
+        <text x="490" y="164" textAnchor="middle" fill="#9bb0cc" fontSize="11" fontFamily="JetBrains Mono">Desktop + Mobile</text>
+        <rect x="428" y="186" width="124" height="24" rx="5" fill="#22d3ee" fillOpacity="0.14" stroke="#22d3ee" strokeOpacity="0.45" />
+        <text x="490" y="202" textAnchor="middle" fill="#67e8f9" fontSize="10" fontFamily="JetBrains Mono">DiffPreview HITL</text>
+        <rect x="428" y="220" width="124" height="24" rx="5" fill="#10b981" fillOpacity="0.14" stroke="#10b981" strokeOpacity="0.45" />
+        <text x="490" y="236" textAnchor="middle" fill="#6ee7b7" fontSize="10" fontFamily="JetBrains Mono">5 AI Providers</text>
+      </svg>
+    );
+  }
+
   if (kind === "stealth-photo-suite") {
     return (
       <svg viewBox="0 0 640 360" className="h-full w-full transition-transform duration-500 group-hover:scale-105">

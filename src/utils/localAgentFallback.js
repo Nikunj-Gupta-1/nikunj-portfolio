@@ -28,7 +28,7 @@ export function generateLocalAgentResponse(rawInput) {
       "### `nikunj-agent v2.7` — Command Reference",
       "- `/whoami` — Core **AI + Cybersecurity** profile, 3 verticals (`01. AI Agents`, `02. Cybersecurity & VAPT`, `03. Distributed Systems & ML`) & BITS Pilani education (`8.6 CGPA`)",
       `- \`/projects\` — Summary of the **${FLAGSHIP_PROJECTS.length} Flagship Engineering Systems** across all 3 verticals`,
-      `- \`/archive\` — Inspect the **${ARCHIVE_PROJECTS.length} Additional & Hobby Projects** (\`Cross-Platform Photo Suite\`, \`miniSOC AI Lab\`, \`LLM Coursework & THA 3\`, \`RoomFrame v1 IoT\`, \`NetWatch\`, \`Scotland Yard\`, \`AQI-Forecast\`, \`Next Class\`, \`gRPC/GestureDeck\`, \`Docker/K8s DevSecOps\`)`,
+      `- \`/archive\` — Inspect the **${ARCHIVE_PROJECTS.length} Additional & Hobby Projects** (\`Local-Agent-Rs\`, \`Cross-Platform Photo Suite\`, \`miniSOC AI Lab\`, \`LLM Coursework & THA 3\`, \`RoomFrame v1 IoT\`, \`NetWatch\`, \`Scotland Yard\`, \`AQI-Forecast\`, \`Next Class\`, \`gRPC/GestureDeck\`, \`Docker/K8s DevSecOps\`)`,
       "- `/experience` — Internships at **Jio Platforms (VAPT)**, **Leo Technosoft (Threat ML)**, **Hiroshima University (Japan)** & **BITS TAships**",
       "- `/skills` — Full technical stack grouped by domain",
       "- `/resumes` — Direct links to download the 3 privacy-sanitized Resume PDFs",
@@ -84,6 +84,7 @@ export function generateLocalAgentResponse(rawInput) {
     q.includes("hidden") ||
     q.includes("hobby") ||
     q.includes("archive") ||
+    q.includes("all 23") ||
     q.includes("all 22") ||
     q.includes("all 21") ||
     q.includes("all 20") ||
@@ -99,7 +100,7 @@ export function generateLocalAgentResponse(rawInput) {
           `${i + 1}. **${p.title}** (\`${p.date}\`)\n   - **Stack:** \`${p.stack.join("`, `")}\`\n   - **Highlights:** ${p.summary}`
       ),
       "",
-      "*Ask me about any specific one (e.g., \"Tell me about the Cross-Platform Photo Suite\", \"Tell me about miniSOC\", \"Tell me about RoomFrame v1 IoT\", \"How does Digital Scotland Yard prevent cheating?\", or \"Tell me about Multiverse RPG & THA 3\") for a deep dive!*"
+      "*Ask me about any specific one (e.g., \"Tell me about Local-Agent-Rs\", \"Tell me about the Cross-Platform Photo Suite\", \"Tell me about miniSOC\", \"Tell me about RoomFrame v1 IoT\", \"How does Digital Scotland Yard prevent cheating?\", or \"Tell me about Multiverse RPG & THA 3\") for a deep dive!*"
     ].join("\n");
   }
 
@@ -115,7 +116,7 @@ export function generateLocalAgentResponse(rawInput) {
     ].join("\n");
   }
 
-  // Specific Project Matching (Checks all 22 projects: 12 Flagship + 10 Archive)
+  // Specific Project Matching (Checks all 23 projects: 12 Flagship + 11 Archive)
   const allProjects = [
     ...FLAGSHIP_PROJECTS.map((p) => ({ ...p, isFlagship: true })),
     ...ARCHIVE_PROJECTS.map((p) => ({ ...p, isFlagship: false }))
@@ -123,6 +124,7 @@ export function generateLocalAgentResponse(rawInput) {
 
   const projectKeywords = [
     { id: "local-agent", terms: ["local-agent", "local agent", "coding agent", "scratchpad", "react loop", "magnitude", "openrouter", "gemma 4", "planneragent", "executoragent", "criticagent", "collaborationbus", "bm25", "3-agent", "multi-agent", "context mode", "16k", "64k", "128k", "sessionhistory"] },
+    { id: "local-agent-rs", terms: ["local-agent-rs", "rust agent", "rust port", "local-agent-daemon", "local-agent-service", "tailscale workspace", "utf-8 sse", "mojibake", "utf8linebuffer", "diffpreview", "axum"] },
     { id: "evidence-sensitivity-tester", terms: ["trustgate", "evidence-removal", "evidence removal", "sensitivity tester", "osv", "minimumevidencegate", "genai project", "ablation", "vulnerability triage", "vulnerability benchmark", "mlx", "qlora", "adversarial debate", "ast reachability", "sarif"] },
     { id: "ticket-triage-pipeline", terms: ["ticket", "deriv", "11-stage", "state machine", "gemini api", "human_review"] },
     { id: "accounting-document-assistant", terms: ["accounting", "kema", "decimal", "open-item", "dlp gatekeeper", "tesseract", "citation verifier", "credit note"] },
@@ -240,10 +242,10 @@ export function generateLocalAgentResponse(rawInput) {
   return [
     `I indexed your query against **${PROFILE.name}'s** ${FLAGSHIP_PROJECTS.length + ARCHIVE_PROJECTS.length} engineering projects and **AI + Cybersecurity** profile:`,
     "",
-    "- **01. AI Agents, LLMs & AI Security:** Built `local-agent` (modular 3-agent `Planner`/`Executor`/`Critic` runtime across Magnitude, OpenRouter, Ollama & Gemini with selectable `16k`/`64k`/`128k+` context modes, hybrid BM25+vector RAG, and HITL gates), `TrustGate` (neuro-symbolic OSV benchmark, 2026 frontier eval, Apple MLX QLoRA fine-tuning & AST reachability scanner), `Accounting Document Assistant` (deterministic `Decimal` + 8-pass OCR/table RAG with a local DLP gatekeeper), and an 11-stage `Google Gemini` support triage state machine.",
+    "- **01. AI Agents, LLMs & AI Security:** Built `local-agent` & its public MIT Rust + React PWA port `Local-Agent-Rs` (modular 3-agent `Planner`/`Executor`/`Critic` runtimes across Magnitude, OpenRouter, Ollama & Gemini with `16k`/`64k`/`128k+` context modes, hybrid RAG, and non-deadlocking HITL gates), `TrustGate` (neuro-symbolic OSV benchmark, 2026 frontier eval, Apple MLX QLoRA fine-tuning & AST reachability scanner), `Accounting Document Assistant` (deterministic `Decimal` + 8-pass OCR/table RAG with a local DLP gatekeeper), and an 11-stage `Google Gemini` support triage state machine.",
     "- **02. Cybersecurity, VAPT & Threat Intelligence:** Automated Nessus compliance & API/K8s VAPT across `1,000+` enterprise servers at **Jio Platforms**, unified 11 OSINT CLI tools with `'Friday'` (`asm-tool` + `CYBER_MultiTool`), built `miniSOC` (Wazuh 4.14 + OpenSearch + Sysmon + OpenRouter AI triage lab), and engineered `264k`-flow IoT NIDS / `NIPA` stacked ensembles + an `RSA/Diffie-Hellman` PFS E2EE chat suite.",
     "- **03. Distributed Systems, ML & Software Engineering:** Built `Memory Setup` & an unreleased `Cross-Platform Photo Suite` (offline 5-stage media intelligence & macOS/Windows/iOS photo apps with `<2.5–3 GB` RAM local VLMs, `15k`-city KD-Tree geocoding, ArcFace/`AuraFace-v1`, offline MapLibre maps, and Wi-Fi sync), a `2.0 Gbps` Linux `AF_XDP` + `Kafka` + `gRPC` DDoS pipeline (`73ms` SLA at **Leo Technosoft**), `RoomFrame v1` custom binary IoT protocol (`-98.07%` traffic), a `30+ FPS` MediaPipe-to-CoppeliaSim robotics controller at **Hiroshima University (Japan)**, and an optimizing `LALR(1) C Compiler`.",
     "",
-    "*Tip: Ask about a specific project (including `TrustGate`, `Cross-Platform Photo Suite`, `miniSOC`, `Memory Setup`, `RoomFrame v1`, `Accounting Document Assistant`, `NetWatch`, or `Digital Scotland Yard`), or type `/archive`, `/experience`, or `/help`!*"
+    "*Tip: Ask about a specific project (including `Local-Agent-Rs`, `TrustGate`, `Cross-Platform Photo Suite`, `miniSOC`, `Memory Setup`, `RoomFrame v1`, `Accounting Document Assistant`, `NetWatch`, or `Digital Scotland Yard`), or type `/archive`, `/experience`, or `/help`!*"
   ].join("\n");
 }
