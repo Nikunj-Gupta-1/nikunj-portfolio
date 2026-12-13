@@ -111,6 +111,12 @@ test("Local Agent Fallback answers queries on Flagship, Hidden/Archive Projects,
   assert.match(trustGateReply, /TrustGate-3B-LoRA/);
   assert.match(trustGateReply, /0\.0%/);
 
+  const localAgentReply = generateLocalAgentResponse("Tell me about local-agent and Magnitude context modes");
+  assert.match(localAgentReply, /Magnitude/);
+  assert.match(localAgentReply, /OpenRouter/);
+  assert.match(localAgentReply, /39\/39/);
+  assert.doesNotMatch(localAgentReply, /NVIDIA NIM|Flask SSE/);
+
   const scotlandReply = generateLocalAgentResponse("Tell me about Digital Scotland Yard");
   assert.match(scotlandReply, /60 FPS/);
   assert.match(scotlandReply, /Suspect Possibility Cloud/);

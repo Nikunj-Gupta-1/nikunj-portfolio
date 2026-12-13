@@ -108,40 +108,41 @@ export const FLAGSHIP_PROJECTS = [
     title: "Autonomous Local Multi-Agent Coding Assistant & Runtime",
     overviewTitle: "Local AI Coding Assistant",
     subtitle: "A private coding assistant that runs on your computer, plans tasks, edits files, and checks its own work.",
-    date: "Jul – Nov 2026",
+    date: "Jul – Dec 2026",
     repoPath: "local-agent/",
     repoUrl: "https://github.com/Nikunj-Gupta-1/local-agent",
-    overviewMetrics: ["Runs Privately Offline", "3 Specialized AI Roles", "Approval Before Action", "Desktop & Web Apps"],
-    metrics: ["3-Agent Collaboration", "BM25 + Vector RAG", "19/19 Tests + 5/5 Evals", "Multi-Layer HITL Gates"],
-    stack: ["Python 3.11+", "Ollama (Gemma 4)", "Google Gemini & NVIDIA NIM", "CustomTkinter & Flask SSE", "SQLite (BM25 + Vectors)", "Unittest"],
+    overviewMetrics: ["Runs Privately Offline", "3 Specialized AI Roles", "Approval Before Action", "Desktop & Terminal Apps"],
+    metrics: ["3-Agent Collaboration", "16k / 64k / 128k+ Modes", "BM25 + Vector RAG", "39/39 Tests + 5/5 Evals"],
+    stack: ["Python 3.11+", "Ollama, LM Studio & Magnitude", "OpenRouter & Google Gemini", "CustomTkinter GUI & Terminal CLI", "SQLite (BM25 + Vectors)", "Unittest"],
     overview:
-      "A self-hosted coding assistant built from scratch without third-party frameworks. Simple prompts get an immediate reply; larger tasks split across three roles that plan steps, edit files, and verify the result. Remembers notes across sessions, backs up edited files automatically, and pauses for approval before risky commands. Works with offline models or cloud APIs via a desktop or web app.",
+      "A self-hosted coding assistant built from scratch without third-party frameworks. Simple prompts get an immediate reply; larger tasks split across three roles that plan steps, edit files, and verify the result. Lets you adjust context limits on the fly, remembers notes across sessions, backs up edited files automatically, and pauses for approval before risky commands via a native desktop app or terminal interface.",
     summary:
-      "Built a zero-framework multi-agent coding assistant and macOS runtime in pure Python featuring explicit `PlannerAgent`, `ExecutorAgent`, and `CriticAgent` collaboration over `CollaborationBus`, a 2-tier `PromptClassifier` (`DIRECT` <1ms vs. `PLAN` DAG), hybrid Okapi BM25 + vector SQLite RAG with `[MEM-...]` citations, Pre-Execution Plan Approval, and dual CustomTkinter desktop + Flask SSE web UIs.",
+      "Built a modular zero-framework multi-agent coding assistant and macOS runtime in pure Python featuring explicit `PlannerAgent`, `ExecutorAgent`, and `CriticAgent` collaboration over `CollaborationBus`, a 2-tier `PromptClassifier` (`DIRECT` <1ms vs. `PLAN` DAG), selectable context modes (`Low 16k` / `Normal 64k` / `High 128k+`), persistent `SessionHistory`, hybrid Okapi BM25 + vector SQLite RAG with `[MEM-...]` citations, Pre-Execution Plan Approval, and a native CustomTkinter desktop GUI + terminal CLI across 5 AI providers (Magnitude, OpenRouter, OpenAI-compatible, Ollama, Gemini).",
     bullets: [
-      "Separated read-only discovery & `depends_on` DAG decomposition (`PlannerAgent`), sandboxed tool execution (`ExecutorAgent`), and deterministic verification (`CriticAgent`, `temp=0.1`) over `CollaborationBus` with dynamic `replan()`, plus `PromptClassifier` (`DIRECT` <1ms vs. `PLAN`) and `ScratchpadManager` (>80% context eviction).",
-      "Engineered hybrid SQLite Long-Term Memory combining Okapi BM25 (`k1=1.5, b=0.75`), stopword filtering, and Ollama `nomic-embed-text` / 128-d hashed trigram vector similarity over `knowledge/agent_kb.json`, injecting cited `[MEM-xxxxxxxx]` context across Ollama (`gemma4-e4b-64k`), Gemini, NVIDIA NIM (`nemotron-3-ultra-550b-a55b`), and LM Studio.",
-      "Built both a native CustomTkinter desktop GUI and a Flask SSE browser UI supporting Pre-Execution Plan Approval, Safe/Auto/Strict `[Authorize]`/`[Reject]` gates, `ask_user`, mid-run `POST /api/redirect`, `_is_allowed` ancestry guards, `.bak` backups, `19/19` automated `unittest` checks, and `5/5` live Ollama evaluations (`THA 3`)."
+      "Modularized `core/` (`AgentEngine`, `ContextManager`, `SessionHistory`, `HITLGate`, `ToolDispatcher`) separating read-only discovery & `depends_on` DAG decomposition (`PlannerAgent`), unified tool execution (`ExecutorAgent` powering both `DIRECT` & planned subtasks with guaranteed final synthesis), and deterministic verification (`CriticAgent`, `temp=0.1`) over `CollaborationBus` with dynamic `replan()`, `ScratchpadManager` (>80% context eviction), and live `16k`/`64k`/`128k+` atomic turn pruning.",
+      "Engineered hybrid SQLite Long-Term Memory combining Okapi BM25 (`k1=1.5, b=0.75`), stopword filtering, and Ollama `nomic-embed-text` / 128-d hashed trigram vectors (with an offline circuit breaker) over `knowledge/agent_kb.json`, powering `MagnitudeProvider`, `OpenRouterProvider`, `OpenAICompatibleProvider` (LM Studio / vLLM / `llama.cpp`), `OllamaProvider`, and `GeminiProvider` with live `/models` discovery and HTTP `429`/`503`/`500` retry backoff.",
+      "Built a modular CustomTkinter desktop GUI (`gui/` with one-click Connect, collapsible thinking cards, context-mode selector, and live status bar) alongside an interactive terminal CLI (`cli/` + `agent.py` with `/mode`, `/safety`, `/thinking`, `/critic`, `/memory`), supporting Pre-Execution Plan Approval, Safe/Auto/Strict gates, `ask_user`, mid-run interrupt/redirect, `.bak` backups, `39/39` `unittest` checks, and `5/5` live Ollama evals (`THA 3`)."
     ],
     architecture: `┌──────────────────────────────────────────────────────────────────────────┐
 │ USER PROMPT ──► 2-TIER PROMPT CLASSIFIER (core/classifier.py)            │
-│ ├── DIRECT Route (<1ms Regex / Fast-Path) ──► Single-Turn Streaming      │
-│ └── PLAN Route (Complex Engineering)      ──► PlannerAgent DAG Builder   │
+│ ├── DIRECT Route (<1ms Fast-Path) ──► Unified ExecutorAgent Streaming    │
+│ └── PLAN Route (Multi-Step Tasks) ──► PlannerAgent DAG + Context Modes   │
 └─────────────────────────────────────┬────────────────────────────────────┘
                                       ▼
 ┌──────────────────────────────────────────────────────────────────────────┐
-│ COLLABORATION BUS + HYBRID BM25/VECTOR SQLITE RAG (core/memory/)         │
-│ • Okapi BM25 + 128-d Trigram / nomic-embed-text ──► [MEM-...] Citations  │
-│ • Pre-Execution Plan Approval + ScratchpadManager (>80% Context Evict)   │
+│ CORE ENGINE + HYBRID BM25/VECTOR RAG (core/memory/ & core/context.py)    │
+│ • Okapi BM25 + Trigram/Ollama Vectors + SessionHistory + [MEM-...] Cites │
+│ • Selectable Context Profiles: Low (16k) | Normal (64k) | High (128k+)   │
 └─────────────────────────────────────┬────────────────────────────────────┘
                                       ▼
 ┌──────────────────────────────────────────────────────────────────────────┐
-│ EXECUTOR AGENT (Sandboxed Tool Loops) ──► Safe/Auto/Strict HITL Gates    │
-│ • Dual UIs: CustomTkinter Desktop + Flask SSE + mid-run redirect()       │
+│ 5 STREAMING PROVIDERS & HITL GOVERNANCE (core/providers/ & core/hitl.py) │
+│ • Magnitude, OpenRouter, OpenAI-Compatible, Ollama & Gemini (/models)    │
+│ • Modular CustomTkinter Desktop GUI + Terminal CLI + Safe/Auto/Strict    │
 └─────────────────────────────────────┬────────────────────────────────────┘
                                       ▼
 ┌──────────────────────────────────────────────────────────────────────────┐
-│ CRITIC AGENT VERIFIER (temp = 0.1) ──► Satisfied / Retry / Replan DAG    │
+│ CRITIC AGENT VERIFIER (Read-Only) ──► Satisfied / Retry / Replan DAG     │
 └──────────────────────────────────────────────────────────────────────────┘`
   },
   {
@@ -863,7 +864,7 @@ export const SKILL_GROUPS = [
       "Pydantic v2 Structured Outputs & HITL Gates",
       "Local DLP Guardrails & Citation Verification",
       "Google Gemini API & OpenRouter",
-      "NVIDIA NIM (Nemotron 3)",
+      "Magnitude & OpenAI-Compatible APIs",
       "Ollama & Local VLMs (Gemma 4 / Moondream)",
       "Sentence-Transformers & 2-Agent Debate"
     ]
@@ -907,7 +908,7 @@ export const SKILL_GROUPS = [
       "Linux AF_XDP / AF_PACKET",
       "Apache Kafka",
       "gRPC & Protocol Buffers",
-      "FastAPI, Flask SSE & PyWebView",
+      "FastAPI, CustomTkinter & PyWebView",
       "SQL (PostgreSQL & SQLite WAL/FTS5)",
       "Custom Binary Protocols (RoomFrame v1) & BLE",
       "PLY Compiler (Lex-Yacc) & Raspberry Pi / ESP32",
@@ -1158,7 +1159,7 @@ export const SKILL_PROJECT_MAP = {
   "Pydantic v2 Structured Outputs & HITL Gates": ["local-agent", "ticket-triage-pipeline", "evidence-sensitivity-tester"],
   "Local DLP Guardrails & Citation Verification": ["accounting-document-assistant"],
   "Google Gemini API & OpenRouter": ["local-agent", "ticket-triage-pipeline", "mini-soc-ai-lab", "evidence-sensitivity-tester"],
-  "NVIDIA NIM (Nemotron 3)": ["local-agent"],
+  "Magnitude & OpenAI-Compatible APIs": ["local-agent"],
   "Ollama & Local VLMs (Gemma 4 / Moondream)": ["memory-setup-offline-museum", "cross-platform-offline-photo-suite", "local-agent", "autonomous-asm-platform", "portable-smart-room-iot"],
   "Sentence-Transformers & 2-Agent Debate": ["multiverse-rpg-semantic-search", "accounting-document-assistant", "evidence-sensitivity-tester"],
   "Tenable Nessus (Enterprise VAPT)": ["autonomous-asm-platform"],
@@ -1184,7 +1185,7 @@ export const SKILL_PROJECT_MAP = {
   "Linux AF_XDP / AF_PACKET": ["ddos-detection-pipeline"],
   "Apache Kafka": ["ddos-detection-pipeline"],
   "gRPC & Protocol Buffers": ["ddos-detection-pipeline", "grpc-and-gesturedeck"],
-  "FastAPI, Flask SSE & PyWebView": ["local-agent", "memory-setup-offline-museum", "cross-platform-offline-photo-suite", "netwatch-port-dashboard", "evidence-sensitivity-tester"],
+  "FastAPI, CustomTkinter & PyWebView": ["local-agent", "memory-setup-offline-museum", "cross-platform-offline-photo-suite", "netwatch-port-dashboard", "evidence-sensitivity-tester"],
   "SQL (PostgreSQL & SQLite WAL/FTS5)": ["memory-setup-offline-museum", "cross-platform-offline-photo-suite", "accounting-document-assistant", "autonomous-asm-platform", "netwatch-port-dashboard"],
   "Custom Binary Protocols (RoomFrame v1) & BLE": ["portable-smart-room-iot"],
   "PLY Compiler (Lex-Yacc) & Raspberry Pi / ESP32": ["c-subset-optimizing-compiler", "portable-smart-room-iot"],

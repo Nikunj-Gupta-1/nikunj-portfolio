@@ -122,7 +122,7 @@ export function generateLocalAgentResponse(rawInput) {
   ];
 
   const projectKeywords = [
-    { id: "local-agent", terms: ["local-agent", "local agent", "coding agent", "scratchpad", "react loop", "nemotron", "gemma 4", "planneragent", "executoragent", "criticagent", "collaborationbus", "bm25", "3-agent", "multi-agent"] },
+    { id: "local-agent", terms: ["local-agent", "local agent", "coding agent", "scratchpad", "react loop", "magnitude", "openrouter", "gemma 4", "planneragent", "executoragent", "criticagent", "collaborationbus", "bm25", "3-agent", "multi-agent", "context mode", "16k", "64k", "128k", "sessionhistory"] },
     { id: "evidence-sensitivity-tester", terms: ["trustgate", "evidence-removal", "evidence removal", "sensitivity tester", "osv", "minimumevidencegate", "genai project", "ablation", "vulnerability triage", "vulnerability benchmark", "mlx", "qlora", "adversarial debate", "ast reachability", "sarif"] },
     { id: "ticket-triage-pipeline", terms: ["ticket", "deriv", "11-stage", "state machine", "gemini api", "human_review"] },
     { id: "accounting-document-assistant", terms: ["accounting", "kema", "decimal", "open-item", "dlp gatekeeper", "tesseract", "citation verifier", "credit note"] },
@@ -240,7 +240,7 @@ export function generateLocalAgentResponse(rawInput) {
   return [
     `I indexed your query against **${PROFILE.name}'s** ${FLAGSHIP_PROJECTS.length + ARCHIVE_PROJECTS.length} engineering projects and **AI + Cybersecurity** profile:`,
     "",
-    "- **01. AI Agents, LLMs & AI Security:** Built `local-agent` (zero-framework 3-agent `Planner`/`Executor`/`Critic` runtime with hybrid BM25+vector RAG and HITL gates), `TrustGate` (neuro-symbolic OSV benchmark, 2026 frontier eval, Apple MLX QLoRA fine-tuning & AST reachability scanner), `Accounting Document Assistant` (deterministic `Decimal` + 8-pass OCR/table RAG with a local DLP gatekeeper), and an 11-stage `Google Gemini` support triage state machine.",
+    "- **01. AI Agents, LLMs & AI Security:** Built `local-agent` (modular 3-agent `Planner`/`Executor`/`Critic` runtime across Magnitude, OpenRouter, Ollama & Gemini with selectable `16k`/`64k`/`128k+` context modes, hybrid BM25+vector RAG, and HITL gates), `TrustGate` (neuro-symbolic OSV benchmark, 2026 frontier eval, Apple MLX QLoRA fine-tuning & AST reachability scanner), `Accounting Document Assistant` (deterministic `Decimal` + 8-pass OCR/table RAG with a local DLP gatekeeper), and an 11-stage `Google Gemini` support triage state machine.",
     "- **02. Cybersecurity, VAPT & Threat Intelligence:** Automated Nessus compliance & API/K8s VAPT across `1,000+` enterprise servers at **Jio Platforms**, unified 11 OSINT CLI tools with `'Friday'` (`asm-tool` + `CYBER_MultiTool`), built `miniSOC` (Wazuh 4.14 + OpenSearch + Sysmon + OpenRouter AI triage lab), and engineered `264k`-flow IoT NIDS / `NIPA` stacked ensembles + an `RSA/Diffie-Hellman` PFS E2EE chat suite.",
     "- **03. Distributed Systems, ML & Software Engineering:** Built `Memory Setup` & an unreleased `Cross-Platform Photo Suite` (offline 5-stage media intelligence & macOS/Windows/iOS photo apps with `<2.5–3 GB` RAM local VLMs, `15k`-city KD-Tree geocoding, ArcFace/`AuraFace-v1`, offline MapLibre maps, and Wi-Fi sync), a `2.0 Gbps` Linux `AF_XDP` + `Kafka` + `gRPC` DDoS pipeline (`73ms` SLA at **Leo Technosoft**), `RoomFrame v1` custom binary IoT protocol (`-98.07%` traffic), a `30+ FPS` MediaPipe-to-CoppeliaSim robotics controller at **Hiroshima University (Japan)**, and an optimizing `LALR(1) C Compiler`.",
     "",
