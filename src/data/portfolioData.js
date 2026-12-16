@@ -603,21 +603,22 @@ export const ARCHIVE_PROJECTS = [
     overviewCategory: "AI Software",
     title: "Local-Agent-Rs: Rust Multi-Agent Platform & Remote Web/Mobile Workspace",
     overviewTitle: "Local-Agent-Rs: Remote Rust AI Workspace",
-    subtitle: "A fast Rust and React rewrite of my local coding assistant that lets you control AI tasks from your desktop or phone.",
+    subtitle: "A fast Rust and React rewrite of my local coding assistant that lets you control AI tasks from your desktop or phone, with optional Google Colab GPUs.",
     repoPath: "Local-Agent-Rs/",
     repoUrl: "https://github.com/Nikunj-Gupta-1/Local-Agent-Rs",
     date: "Dec 2026",
-    stack: ["Rust (edition 2024)", "axum & Tokio (HTTP / UTF-8 SSE)", "React 19, Vite 8 & TypeScript 7", "Tailwind CSS v4 (PWA)", "SQLite FTS5 + Vector RAG", "Tailscale & Windows/macOS/Linux"],
+    stack: ["Rust (edition 2024)", "axum & Tokio (HTTP / UTF-8 SSE)", "React 19, Vite 8 & TypeScript 7", "Tailwind CSS v4 (PWA)", "SQLite FTS5 + Vector RAG", "Tailscale & Windows/macOS/Linux", "Python FastAPI (Colab GPU Bridge)"],
     overviewMetrics: ["Desktop & Phone Ready", "Fast Rust Backend", "Approval Before Action", "Open-Source (MIT)"],
-    metrics: ["Stages 1–6 Complete (MIT)", "40/40 Cargo Tests · 0 Warn", "Zero UTF-8 Mojibake", "401 µs Cancel · 108.9 tok/s"],
+    metrics: ["Stages 1–6 + Colab Bridge", "40/40 Cargo · 6/6 Bridge", "Zero UTF-8 Mojibake", "401 µs Cancel · 108.9 tok/s"],
     overview:
-      "An AI-assisted Rust and React port of my Python coding assistant that turns a home Windows PC (or on-demand Mac/Linux machine) into a private AI workspace you can use from a laptop or phone. Supports five AI providers, shows exact before-and-after file changes before edits run, saves chat history and project notes locally, and streams responses cleanly without text glitches.",
+      "An AI-assisted Rust and React port of my Python coding assistant that turns a home Windows PC (or on-demand Mac/Linux machine) into a private AI workspace you can use from a laptop or phone. Supports five AI providers, shows exact before-and-after file changes before edits run, saves chat history and project notes locally, streams responses cleanly without text glitches, and includes an optional Google Colab bridge that spins up cloud GPUs only when needed and stops them automatically when idle.",
     summary:
-      "Public MIT AI-assisted Rust (`edition = \"2024\"`) + React 19/Vite 8/TypeScript 7/Tailwind v4 PWA port of `local-agent`: ships a 3-crate Cargo workspace (`local-agent-core`, `local-agent-cli`, dual-mode `axum` HTTP/UTF-8-SSE `local-agent-daemon` + windowless Windows 11 `local-agent-service.exe`), Tailscale remote access with offline QR pairing and firewall LAN isolation, 5 streaming providers (Magnitude, LM Studio/OpenAI-compatible, Ollama, OpenRouter, Gemini), 13 workspace-guarded tools (`F1`–`F6`), SQLite FTS5 + vector RAG, and non-deadlocking HITL approvals.",
+      "Public MIT AI-assisted Rust (`edition = \"2024\"`) + React 19/Vite 8/TypeScript 7/Tailwind v4 PWA port of `local-agent`: ships a 3-crate Cargo workspace (`local-agent-core`, `local-agent-cli`, dual-mode `axum` HTTP/UTF-8-SSE `local-agent-daemon` + windowless Windows 11 `local-agent-service.exe`), Tailscale remote access with offline QR pairing and firewall LAN isolation, 5 hardened streaming providers (Magnitude, LM Studio/OpenAI-compatible, Ollama, OpenRouter, Gemini), 13 workspace-guarded tools (`F1`–`F6`), SQLite FTS5 + vector RAG, non-deadlocking HITL approvals, and an optional tunnel-free FastAPI Google Colab GPU bridge (`tools/colab-bridge/` via official `google-colab-cli`) for on-demand `G4`/`H100`/`A100`/`L4`/`T4` inference.",
     bullets: [
-      "Eliminated Python streaming encoding glitches via an incremental byte-level `Utf8LineBuffer` decoder, explicit `text/event-stream; charset=utf-8` SSE framing, and strict `TextDecoder(\"utf-8\")` parsing across 5 streaming providers, plus non-deadlocking `HitlGate` (`oneshot` + `tokio::select!` cancelling mid-stream runs in `401.3µs`).",
+      "Eliminated Python streaming encoding glitches via an incremental byte-level `Utf8LineBuffer` decoder, explicit `text/event-stream; charset=utf-8` SSE framing, and strict `TextDecoder(\"utf-8\")` parsing across 5 streaming providers — hardened with Gemini `x-goog-api-key` auth, per-model `thinkingConfig` + HTTP-400 fallback, parallel `functionResponse` turn grouping, `thoughtSignature` propagation, tool schema sanitization, `429`/`500`/`503` retries (`gemini-3.8-flash` default & Gemini 4 presets), Ollama `convert_messages()` + cached `think`-flag retry + `<tool_call>` fallback, OpenAI-compatible parallel streamed `tool_calls` ID separation, and non-deadlocking `HitlGate` (`401.3µs` cancel).",
       "Built a dual-mode `axum` host (`--serve` persistent Windows 11 background service + `--port 0` sidecar handshake + macOS foreground Terminal Option 2A scripts) with Bearer + `HttpOnly` session-cookie auth, offline Tailscale QR pairing, LAN `Public`/Tailscale `Private` firewall isolation, and 13 guarded tools (`search_in_files`, `write_file`, visual `DiffPreview`, remote folder browser).",
-      "Shipped a responsive desktop 3-pane & mobile `100dvh` installable PWA (`web/`: React 19, Vite 8, TypeScript 7, Tailwind CSS v4, KaTeX, `highlight.js`), SQLite `SessionStore` + FTS5/vector RAG, live `tok/s` & TTFT telemetry (`422ms` TTFT / `108.9 tok/s` live E2E), `0` `clippy -D warnings`, and `40/40` passing Cargo tests (MIT License)."
+      "Shipped a responsive desktop 3-pane & mobile `100dvh` installable PWA (`web/`: React 19, Vite 8, TypeScript 7, Tailwind CSS v4, KaTeX, `highlight.js`), SQLite `SessionStore` + FTS5/vector RAG, live `tok/s` & TTFT telemetry (`422ms` TTFT / `108.9 tok/s` live E2E), `0` `clippy -D warnings`, and `40/40` passing Cargo tests (Stage 6 public release, MIT License).",
+      "Added an optional local Google Colab GPU Bridge (`tools/colab-bridge/`, FastAPI on `127.0.0.1:1235` using only the official `google-colab-cli` with zero public tunnels or Rust changes) that runs `ollama serve` inside the VM over Google's Jupyter WebSocket, auto-maps `nvidia-smi` GPU tiers (`G4` 96 GB, `H100`/`A100` 80 GB, `A100` 40 GB, `L4` 24 GB, `T4` 16 GB) to best-fit models (`qwen4`, `gemma4:31b`/`26b`/`12b`, up to `128k` context), boots lazily (`0 CU` idle), enforces `5–10 min` idle auto-stop and dual budget caps (`--max-units`, `--min-balance`), and passes `6/6` offline `pytest` checks."
     ],
     architecture: `[Desktop 3-Pane / Mobile PWA (React 19 + TS 7)]   [Terminal CLI (local-agent-cli)]
              │ (Strict UTF-8 SSE + Cookie/Bearer)            │
@@ -629,7 +630,10 @@ export const ARCHIVE_PROJECTS = [
 (401 µs Cancel · DiffPreview)  (search, write, edit, tree)  (SessionStore + KB Seed)
                                            │
                                            ▼
-        [5 Providers: Magnitude | LM Studio | Ollama | OpenRouter | Gemini]`
+        [5 Providers: Magnitude | LM Studio | Ollama | OpenRouter | Gemini]
+                                           │
+                                           └──► [Optional Colab GPU Bridge (:1235, 0 Tunnels)]
+                                                (google-colab-cli · G4/H100/A100/L4/T4)`
   },
   // ANONYMIZATION RULE (Pre-Launch Commercial Stealth): Keep this unreleased commercial project strictly
   // anonymized until launch — NEVER add the product name, package/app IDs, repoPath, domain, or payment provider.
